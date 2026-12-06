@@ -79,6 +79,7 @@ select option{background:#0b3d31}
     <input id="code" placeholder="XXXX-XXXX-XXXX" maxlength="14" autocomplete="off" autocapitalize="characters">
     <div class="err" id="lerr"></div>
     <button class="btn" id="act" style="margin-top:8px">تفعيل الاشتراك</button>
+    <button class="btn o" id="inst2" style="margin-top:12px">📲 تثبيت التطبيق على هاتفك</button>
     <p class="hint">كل كود يعمل مرة واحدة وعلى حساب واحد فقط. يلزم اتصال بالإنترنت عند التفعيل. لا تملك كودًا؟ تواصل مع المشرف.</p>
   </div>
 </section>
@@ -105,6 +106,7 @@ select option{background:#0b3d31}
   <label>عدد الوجبات يوميًا</label>
   <div class="seg" id="mc"><button data-v="3">3</button><button data-v="4" class="on">4</button><button data-v="5">5</button></div>
   <button class="btn" id="go">احسب خطتي</button>
+  <div class="hint" id="cl" style="text-align:center"></div>
   <div class="err" id="ferr"></div>
 </section>
 
@@ -168,7 +170,10 @@ const cu=c=>DBU+'/codes/'+c;
 const getC=async c=>{const r=await fetch(cu(c)+'.json');if(!r.ok)throw 0;return r.json()};
 const getAct=()=>{try{return JSON.parse(localStorage.getItem('lf_act'))}catch(e){return null}};
 const status=()=>{const a=getAct();return !!a&&!(a.exp&&Date.now()>a.exp)};
-function show(){const ok=status();$('lock').classList.toggle('hide',ok);$('app').classList.toggle('hide',!ok);if(ok){const a=getAct();$('sub').textContent=a.exp?'الاشتراك ساري حتى '+new Date(a.exp).toLocaleDateString('ar-DZ'):'اشتراك دائم ✓'}}
+const LIM={30:1,90:2};
+function quota(){const a=getAct();if(!a||!LIM[a.d])return null;const st=a.st||Date.now(),p=Math.floor((Date.now()-st)/(30*864e5));let c=null;try{c=JSON.parse(localStorage.getItem('lf_calc'))}catch(e){}if(!c||c.code!==a.code||c.p!==p)c={code:a.code,p,n:0};return{c,lim:LIM[a.d],next:st+(p+1)*30*864e5}}
+function qhint(){const q=quota();$('cl').textContent=q?'المتبقي هذا الشهر: '+(q.lim-q.c.n)+' من '+q.lim+' (يتجدد كل 30 يومًا)':'حسابات غير محدودة ✓'}
+function show(){const ok=status();$('lock').classList.toggle('hide',ok);$('app').classList.toggle('hide',!ok);if(ok){qhint();const a=getAct();$('sub').textContent=a.exp?'الاشتراك ساري حتى '+new Date(a.exp).toLocaleDateString('ar-DZ'):'اشتراك دائم ✓'}}
 async function verify(){const a=getAct();if(!a||!dbOk()||!navigator.onLine)return;try{const r=await getC(a.code);if(!r||r.revoked||!r.claim||r.claim.dev!==DEV){localStorage.removeItem('lf_act');show()}}catch(e){}}
 $('code').oninput=e=>{let v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);e.target.value=v.match(/.{1,4}/g)?.join('-')||''};
 $('act').onclick=async()=>{const c=$('code').value.trim(),e=$('lerr'),b=$('act');
@@ -181,7 +186,7 @@ $('act').onclick=async()=>{const c=$('code').value.trim(),e=$('lerr'),b=$('act')
   if(!r||!r.claim||r.claim.dev!==DEV){e.textContent='هذا الكود مستعمل من قبل. كل كود يعمل مرة واحدة وعلى حساب واحد فقط.';b.disabled=false;return}
   const exp=r.dur?r.claim.t+r.dur*864e5:0;
   if(exp&&Date.now()>exp){e.textContent='انتهى اشتراك هذا الكود.';b.disabled=false;return}
-  localStorage.setItem('lf_act',JSON.stringify({code:c,exp}));e.textContent='';show()
+  localStorage.setItem('lf_act',JSON.stringify({code:c,exp,d:r.dur,st:r.claim.t}));e.textContent='';show()
  }catch(x){e.textContent='تعذّر الاتصال. تحقق من الإنترنت وأعد المحاولة.'}
  b.disabled=false};
 $('out').onclick=()=>{if(confirm('تسجيل الخروج؟ يبقى الكود مرتبطًا بهذا الجهاز ويمكنك إعادة إدخاله هنا فقط.')){localStorage.removeItem('lf_act');show()}};
@@ -262,10 +267,11 @@ function renderPlan(){
     return`<div class="pd" ${d!==DAY?'style="display:none"':''}><h2 class="hide" style="display:none">اليوم ${d+1}</h2>${h}<div class="tot">المجموع: ${Math.round(tk)} سعرة · بروتين ${Math.round(tp)} غ · كربوهيدرات ${Math.round(tc)} غ · دهون ${Math.round(tf)} غ</div></div>`};
   $('plan').innerHTML=PLAN.map((m,d)=>one(m,d)).join('')
 }
-function calc(){
+function calc(auto){
   const age=+$('age').value,w=+$('wt').value,h=+$('ht').value,bf=$('bf').value?+$('bf').value:null,af=+$('act2').value,e=$('ferr');
   if(!(age>=18&&age<=75)||!(w>=40&&w<=250)||!(h>=140&&h<=230)||(bf!==null&&!(bf>=4&&bf<=60))){e.textContent='تحقق من القيم: العمر 18–75، الوزن 40–250 كغ، الطول 140–230 سم، الدهون 4–60%.';return}
   e.textContent='';
+  if(typeof auto!=='number'){const q=quota();if(q){if(q.c.n>=q.lim){e.textContent='استعملت حساباتك لهذا الشهر ('+q.lim+' من '+q.lim+'). يتجدد في '+new Date(q.next).toLocaleDateString('ar-DZ')+(q.lim===1?'. للمزيد رقِّ إلى اشتراك 3 أشهر (حسابان شهريًا) أو اشتراك سنة (غير محدود).':'. للمزيد رقِّ إلى اشتراك سنة (حسابات غير محدودة).');return}q.c.n++;localStorage.setItem('lf_calc',JSON.stringify(q.c));qhint()}}
   const lbm=bf!==null?w*(1-bf/100):null;
   const bmr=lbm!==null?370+21.6*lbm:10*w+6.25*h-5*age+(S.sex==='m'?5:-161);
   const tdee=bmr*af,adj={cut:-.15,keep:0,bulk:.10}[S.goal];
@@ -281,19 +287,21 @@ function calc(){
   $('mp').textContent=`${Math.round(pk)} غ (${(pk/w).toFixed(1)} غ/كغ)`;$('mcb').textContent=Math.round(c)+' غ';$('mf').textContent=Math.round(f)+' غ';
   setTimeout(()=>{$('bp').style.width=pk*4/kcal*100+'%';$('bc').style.width=c*4/kcal*100+'%';$('bf2').style.width=f*9/kcal*100+'%'},50);
   $('rn').textContent=({cut:'عجز 15% عن احتياجك مع بروتين مرتفع: يحافظ على العضلات ويحرق الدهون. المتوقع نزول 0.5–0.7% من وزنك أسبوعيًا.',keep:'سعرات الصيانة: ثبّت وزنك وحافظ على كتلتك العضلية.',bulk:'فائض 10% فقط لزيادة عضلية مع أقل قدر من الدهون.'})[S.goal]+(bf===null?' أدخل نسبة الدهون لنتائج أدق.':'')+' الألياف المستهدفة: '+Math.round(kcal*14/1000)+' غ يوميًا.';
-  localStorage.setItem('lf_p',JSON.stringify({sex:S.sex,goal:S.goal,mc:S.mc,age,w,h,bf:$('bf').value,af:$('act2').value}));
-  DAY=0;seed=Date.now()%100000;makePlan();renderPlan();o.scrollIntoView({behavior:'smooth'})
+  seed=typeof auto==='number'?auto:(Date.now()%100000)+1;
+  localStorage.setItem('lf_p',JSON.stringify({sex:S.sex,goal:S.goal,mc:S.mc,age,w,h,bf:$('bf').value,af:$('act2').value,sd:seed}));
+  DAY=0;makePlan();renderPlan();if(typeof auto!=='number')o.scrollIntoView({behavior:'smooth'})
 }
 document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S[g.id==='sex'?'sex':g.id==='goal'?'goal':'mc']=b.dataset.v}));
-$('go').onclick=calc;
+$('go').onclick=()=>calc();
 $('shuf').onclick=()=>{seed=Math.floor(Math.random()*1e5);makePlan();renderPlan()};
 $('dl').onclick=()=>{document.body.classList.add('printall');window.print();setTimeout(()=>document.body.classList.remove('printall'),500)};
 /* تثبيت التطبيق */
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
-$('inst').onclick=async()=>{if(dp){dp.prompt();dp=null}else alert('لتثبيت التطبيق: من قائمة المتصفح (⋮ أو زر المشاركة) اختر «إضافة إلى الشاشة الرئيسية».')};
+$('inst').onclick=$('inst2').onclick=async()=>{if(dp){dp.prompt();dp=null}else alert('لتثبيت التطبيق: من قائمة المتصفح (⋮ أو زر المشاركة) اختر «إضافة إلى الشاشة الرئيسية».')};
 /* استرجاع البيانات */
 try{const p=JSON.parse(localStorage.getItem('lf_p'));if(p){S.sex=p.sex;S.goal=p.goal;S.mc=p.mc;$('age').value=p.age;$('wt').value=p.w;$('ht').value=p.h;$('bf').value=p.bf;$('act2').value=p.af;
  [['sex',p.sex],['goal',p.goal],['mc',p.mc]].forEach(([id,v])=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==v)))}}catch(e){}
+try{const p=JSON.parse(localStorage.getItem('lf_p'));if(p&&p.sd&&status()&&$('age').value)calc(p.sd)}catch(e){}
 show();verify();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 </script>
