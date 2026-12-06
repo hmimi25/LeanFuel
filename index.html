@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;600;800&family=Lalezar&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#04120f;--gold:#e8b84a;--cream:#fbe9a6;--cu:#a8601f;--tx:#f5f1e3;--mu:#a9c2b8;--gl:rgba(7,38,30,.58);--ln:rgba(255,255,255,.11)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -108,6 +108,64 @@ select option{background:#0b3d31}
 .empty b{display:block;font-size:2.2rem;margin-bottom:8px}
 @media print{video,.veil,.nav,.top,#pg3,#frm,.noprint,#lock,#tomeals,.days{display:none!important}.pg{display:block!important;animation:none}body{background:#fff}.gl,.meal,.lg div,.stats div{background:#fff!important;border:1px solid #bbb!important;box-shadow:none!important;backdrop-filter:none!important}*{color:#111!important;-webkit-text-fill-color:#111!important}.printall .pd{display:block!important}.rw .t{stroke:#ddd}.mt{display:none}}
 @media(prefers-reduced-motion:reduce){.mt,.mt img{animation:none!important}*{transition:none!important}}
+
+html{font-size:17px}
+body,input,select,button{font-family:Changa,Cairo,Tahoma,system-ui,sans-serif}
+.brand h1,.big,h2,.mh b,.who b,.btn,.it em,.pill{font-family:Lalezar,Changa,Tahoma,sans-serif;font-weight:400}
+h2{font-size:1.3rem}
+.btn{font-size:1.2rem;letter-spacing:.02em}
+.seg button{font-size:1.02rem;font-weight:600}
+input,select{font-size:1.05rem}
+label{font-size:.85rem}
+.brand h1{font-size:2.6rem}
+.big{font-size:3.9rem}
+.rw{width:250px;height:250px}
+.fi{width:92px;height:92px;flex:0 0 92px;border-width:3px;background:linear-gradient(110deg,#0b3d31 30%,#14634e 50%,#0b3d31 70%) 0 0/200% 100%;animation:sh 1.6s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.it{gap:16px;padding:10px 8px;border-radius:24px;cursor:pointer;position:relative;transition:background .3s,transform .15s,opacity .3s}
+.it:active{transform:scale(.97);background:rgba(232,184,74,.08)}
+.nm b{font-size:1.1rem;font-weight:700;line-height:1.3}
+.nm small{font-size:.88rem}
+.it em{font-size:1.15rem;color:var(--gold)}
+.mh b{font-size:1.3rem}.mh span{font-size:.8rem}
+.meal{padding:16px;border-radius:28px}
+.it.done{opacity:.5}.it.done .nm b{text-decoration:line-through}
+.it.done:before{content:"✓";position:absolute;top:4px;right:2px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#2a1a02;display:grid;place-items:center;font-weight:800;z-index:2;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}}
+.pd .meal{animation:up .65s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*90ms)}
+.pd .it{animation:up .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms + 150ms)}
+@keyframes up{from{opacity:0;transform:translateY(22px) scale(.96)}}
+.btn,.seg button,.nav button,.days button{position:relative;overflow:hidden}
+.rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);animation:rp .65s ease-out;pointer-events:none}
+@keyframes rp{to{transform:scale(3.5);opacity:0}}
+.prog{margin:2px 0 14px}.pt{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:7px}.pt b{color:var(--gold);font-family:Lalezar,sans-serif;font-weight:400}
+.pb{height:13px;border-radius:13px;background:rgba(0,0,0,.4);overflow:hidden}
+.pb i{display:block;height:100%;width:0;border-radius:13px;background:linear-gradient(90deg,var(--cu),var(--gold),var(--cream));transition:width .9s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px rgba(232,184,74,.6)}
+.rw svg{filter:drop-shadow(0 0 10px rgba(232,184,74,.4));animation:pl 3.5s ease-in-out infinite alternate}
+@keyframes pl{to{filter:drop-shadow(0 0 20px rgba(232,184,74,.7))}}
+.brand img{animation:gw 3.5s ease-in-out infinite alternate}
+@keyframes gw{to{box-shadow:0 12px 36px #000a,0 0 0 1px rgba(232,184,74,.6),0 0 80px rgba(232,184,74,.4);transform:translateY(-4px)}}
+#lock .brand{animation:up .9s both}#lock .card{animation:up .9s .2s both}#lock .mq{animation:up .9s .45s both}
+.lg div,.stats div{transition:transform .3s}.lg div:active,.stats div:active{transform:scale(.95)}
+.hero .btn{animation:bt 2.4s ease-in-out infinite}
+@keyframes bt{50%{box-shadow:0 10px 36px rgba(232,184,74,.6)}}
+.bp{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:99;animation:bs .95s cubic-bezier(.1,.8,.3,1) forwards}
+@keyframes bs{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+.bgv{transform:translateY(calc(var(--py,0)*-.05px)) scale(1.1)}
+.nav button{font-size:.78rem;font-weight:600}
+.nav button.on svg{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+#pdfm{position:fixed;inset:0;z-index:50;background:rgba(2,12,9,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;flex-direction:column;padding:max(env(safe-area-inset-top),14px) 14px max(env(safe-area-inset-bottom),14px)}
+#pdfm.on{display:flex;animation:in .4s}
+.pv{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;min-height:0}
+.pv img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 20px 50px #000;transition:.3s}
+.pv img.z{max-width:none;max-height:none;width:260%}
+.pa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pa .btn{font-size:1rem;padding:14px 6px}
+.it em{display:flex;flex-direction:column;align-items:center;line-height:1.2;min-width:62px}
+.it em b{font-weight:400;font-size:1.2rem;color:var(--gold)}
+.it em small{font-family:Changa,sans-serif;font-size:.8rem;color:var(--mu)}
+.mh{flex-wrap:wrap;gap:6px}.mh span{white-space:nowrap;font-size:.76rem}
+.nm b{font-size:1.05rem}
 </style>
 </head>
 <body>
@@ -171,6 +229,7 @@ select option{background:#0b3d31}
   <h2>خطة الوجبات – 7 أيام</h2>
   <div class="empty" id="empty"><b>🍽</b>احسب خطتك أولًا لتظهر وجباتك هنا.<br><br><button class="btn s" id="tocalc">اذهب إلى الحاسبة</button></div>
   <div class="days noprint" id="days"></div>
+  <div class="prog noprint"><div class="pt"><span>تتبّع يومك</span><b id="pgt">0 / 0 سعرة</b></div><div class="pb"><i id="pgb"></i></div><div class="hint">المس أي طعام عند تناوله ليُحسب في تقدّمك.</div></div>
   <div id="plan"></div>
   <div class="acts noprint"><button class="btn o" id="shuf">🔀 غيّر الوجبات</button><button class="btn" id="dl">⬇ تحميل PDF</button></div>
   <p class="hint">أطعمة بسيطة ومتوفرة في السوق الجزائري وبأسعار في المتناول. الكميات للأطعمة المطبوخة (ما عدا الخبز والتمر والكاوكاو والزيت). وزّن بعد الطبخ.</p>
@@ -202,6 +261,8 @@ select option{background:#0b3d31}
 </nav>
 </main>
 
+<div id="pdfm"><div class="pv"><img id="pvimg" alt=""></div><p class="hint" style="text-align:center">المس الصفحة للتكبير والتصغير</p>
+<div class="pa"><button class="btn" id="pdfsave">💾 حفظ / مشاركة PDF</button><button class="btn o" id="imgsave">🖼 حفظ كصورة</button><button class="btn o" id="pdfopen">👁 فتح الملف</button><button class="btn o" id="pdfx">✕ إغلاق</button></div></div>
 <script src="config.js"></script>
 <script>
 
@@ -304,12 +365,13 @@ function makePlan(){
 function renderPlan(){
   $('days').innerHTML=PLAN.map((_,i)=>`<button class="${i===DAY?'on':''}" data-i="${i}">اليوم ${i+1}</button>`).join('');
   $('days').querySelectorAll('button').forEach(b=>b.onclick=()=>{DAY=+b.dataset.i;renderPlan()});
+  const dn=gd();
   const one=(m,d)=>{let tk=0,tp=0,tc=0,tf=0;
-    const h=m.map(ml=>{tk+=ml.t.k;tp+=ml.t.p;tc+=ml.t.c;tf+=ml.t.f;
-      return`<div class="meal"><div class="mh"><b>${ME[ml.nm]||'🍽'} ${ml.nm}</b><span>${Math.round(ml.t.k)} سعرة · ب${Math.round(ml.t.p)} · ك${Math.round(ml.t.c)} · د${Math.round(ml.t.f)}</span></div>`+
-      ml.rows.map(([x,g])=>`<div class="it"><img class="fi" src="f-${x.i}.jpg" alt="" loading="lazy"><div class="nm"><b>${x.n}</b><small>${Math.round(x.k*g/100)} سعرة</small></div><em>${x.u?(g/x.u)+' '+x.ul+' · ':''}${g} غ</em></div>`).join('')+'</div>'}).join('');
+    const h=m.map((ml,mi)=>{tk+=ml.t.k;tp+=ml.t.p;tc+=ml.t.c;tf+=ml.t.f;
+      return`<div class="meal" style="--i:${mi}"><div class="mh"><b>${ME[ml.nm]||'🍽'} ${ml.nm}</b><span>${Math.round(ml.t.k)} سعرة · ب${Math.round(ml.t.p)} · ك${Math.round(ml.t.c)} · د${Math.round(ml.t.f)}</span></div>`+
+      ml.rows.map(([x,g],ri)=>`<div class="it${dn.k[d+'|'+mi+'|'+ri]?' done':''}" data-k="${d}|${mi}|${ri}" style="--i:${mi*3+ri}"><img class="fi" src="f-${x.i}.jpg" alt="" loading="lazy"><div class="nm"><b>${x.n}</b><small>${Math.round(x.k*g/100)} سعرة</small></div><em>${x.u?'<b>'+(g/x.u)+' '+x.ul+'</b><small>'+g+' غ</small>':'<b>'+g+' غ</b>'}</em></div>`).join('')+'</div>'}).join('');
     return`<div class="pd" ${d!==DAY?'style="display:none"':''}><h2 class="hide" style="display:none">اليوم ${d+1}</h2>${h}<div class="tot">المجموع: ${Math.round(tk)} سعرة · بروتين ${Math.round(tp)} غ · كربوهيدرات ${Math.round(tc)} غ · دهون ${Math.round(tf)} غ</div></div>`};
-  $('plan').innerHTML=PLAN.map((m,d)=>one(m,d)).join('')
+  $('plan').innerHTML=PLAN.map((m,d)=>one(m,d)).join('');updProg()
 }
 function calc(auto){
   const age=+$('age').value,w=+$('wt').value,h=+$('ht').value,bf=$('bf').value?+$('bf').value:null,af=+$('act2').value,e=$('ferr');
@@ -324,12 +386,12 @@ function calc(auto){
   pk=Math.min(pk,w*2.4,kcal*.4/4);
   let f=Math.max(kcal*.27/9,w*.7),c=(kcal-pk*4-f*9)/4;
   if(c<kcal*.15/4){c=kcal*.15/4;f=(kcal-pk*4-c*4)/9}
-  T={k:kcal,p:pk,c,f};
+  T={k:kcal,p:pk,c,f};LAST={bmr,tdee,w,h,age,sex:S.sex,goal:S.goal,af,bf};
   const o=$('res');o.classList.remove('hide');
-  let n=0;const st=kcal,tm=setInterval(()=>{n+=Math.ceil(st/25);if(n>=st){n=st;clearInterval(tm)}$('rk').textContent=n},30);
-  $('rb').textContent=Math.round(bmr);$('rt').textContent=Math.round(tdee);$('rw').textContent=(w*.035+(af>=1.55?.5:0)).toFixed(1)+' ل';
-  $('mp').textContent=Math.round(pk)+' غ';$('mcb').textContent=Math.round(c)+' غ';$('mf').textContent=Math.round(f)+' غ';
-  setTimeout(()=>ring([pk*4/kcal,c*4/kcal,f*9/kcal]),50);
+  cnt($('rk'),kcal,1500);
+  cnt($('rb'),bmr);cnt($('rt'),tdee);$('rw').textContent=(w*.035+(af>=1.55?.5:0)).toFixed(1)+' ل';
+  cnt($('mp'),pk,1300,' غ');cnt($('mcb'),c,1300,' غ');cnt($('mf'),f,1300,' غ');
+  setTimeout(()=>ring([pk*4/kcal,c*4/kcal,f*9/kcal]),50);if(typeof auto!=='number')setTimeout(()=>{const r=$('rk').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)},500);
   $('rn').textContent=({cut:'عجز 15% عن احتياجك مع بروتين مرتفع: يحافظ على العضلات ويحرق الدهون. المتوقع نزول 0.5–0.7% من وزنك أسبوعيًا.',keep:'سعرات الصيانة: ثبّت وزنك وحافظ على كتلتك العضلية.',bulk:'فائض 10% فقط لزيادة عضلية مع أقل قدر من الدهون.'})[S.goal]+(bf===null?' أدخل نسبة الدهون لنتائج أدق.':'')+' البروتين: '+(pk/w).toFixed(1)+' غ لكل كغ. الألياف المستهدفة: '+Math.round(kcal*14/1000)+' غ يوميًا.';
   seed=typeof auto==='number'?auto:(Date.now()%100000)+1;
   localStorage.setItem('lf_p',JSON.stringify({sex:S.sex,goal:S.goal,mc:S.mc,age,w,h,bf:$('bf').value,af:$('act2').value,sd:seed}));
@@ -338,7 +400,7 @@ function calc(auto){
 document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S[g.id==='sex'?'sex':g.id==='goal'?'goal':'mc']=b.dataset.v}));
 $('go').onclick=()=>calc();
 $('shuf').onclick=()=>{seed=Math.floor(Math.random()*1e5);makePlan();renderPlan()};
-$('dl').onclick=()=>{document.body.classList.add('printall');window.print();setTimeout(()=>document.body.classList.remove('printall'),500)};
+$('dl').onclick=openReport;
 /* تثبيت التطبيق */
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
 $('inst').onclick=$('inst2').onclick=async()=>{if(dp){dp.prompt();dp=null}else alert('لتثبيت التطبيق: من قائمة المتصفح (⋮ أو زر المشاركة) اختر «إضافة إلى الشاشة الرئيسية».')};
@@ -351,6 +413,82 @@ $('tomeals').onclick=()=>go(1);$('tocalc').onclick=()=>go(0);
 const V1=$('v1'),V2=$('v2');
 function vid(inn){V1.classList.toggle('off',inn);V2.classList.toggle('off',!inn);const a=inn?V2:V1,b=inn?V1:V2;a.play().catch(()=>{});setTimeout(()=>{if(document.body.classList.contains('in')===inn)b.pause()},900)}
 addEventListener('pointerdown',()=>{(document.body.classList.contains('in')?V2:V1).play().catch(()=>{})},{once:true});
+
+
+let LAST=null;
+const hap=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+document.addEventListener('pointerdown',e=>{const t=e.target.closest('.btn,.seg button,.nav button,.days button,.it');if(!t)return;hap(8);if(t.classList.contains('it'))return;const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height),p=document.createElement('span');p.className='rp';p.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';t.appendChild(p);setTimeout(()=>p.remove(),700)});
+const cnt=(el,to,ms=1200,suf='')=>{const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+function burst(x,y){for(let i=0;i<20;i++){const s=document.createElement('i');s.className='bp';const a=Math.random()*6.28,d=70+Math.random()*100;s.style.cssText='left:'+x+'px;top:'+y+'px;--x:'+Math.cos(a)*d+'px;--y:'+Math.sin(a)*d+'px;background:'+(i%2?'#fbe9a6':'#e8b84a');document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+let tkp=0;addEventListener('scroll',()=>{if(tkp)return;tkp=1;requestAnimationFrame(()=>{document.documentElement.style.setProperty('--py',scrollY);tkp=0})},{passive:true});
+const gd=()=>{try{const d=JSON.parse(localStorage.getItem('lf_done'));return d&&d.sd===seed?d:{sd:seed,k:{}}}catch(e){return{sd:seed,k:{}}}};
+function updProg(){if(!PLAN.length)return null;const d=gd();let tot=0,eat=0;PLAN[DAY].forEach((ml,mi)=>ml.rows.forEach(([x,g],ri)=>{const k=x.k*g/100;tot+=k;if(d.k[DAY+'|'+mi+'|'+ri])eat+=k}));$('pgt').textContent=Math.round(eat)+' / '+Math.round(tot)+' سعرة';$('pgb').style.width=(tot?eat/tot*100:0)+'%';return{eat,tot}}
+$('plan').addEventListener('click',e=>{const it=e.target.closest('.it');if(!it)return;const d=gd(),k=it.dataset.k;if(d.k[k])delete d.k[k];else d.k[k]=1;it.classList.toggle('done',!!d.k[k]);localStorage.setItem('lf_done',JSON.stringify(d));const r=updProg();if(r&&r.tot&&r.eat>=r.tot*.98&&d.k[k]){const b=it.getBoundingClientRect();burst(b.left+b.width/2,b.top);hap([20,40,20])}});
+/* ===== تقرير PDF من صفحة واحدة ===== */
+const SHORT=n=>n.replace(/\s*\(.*?\)/g,'').replace(/ (مطبوخة|مطبوخ|قليل الدهن|بلا جلد|أو زيت المائدة|معلبة)/g,'').trim();
+const gimg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+async function report(nl){
+ try{await Promise.all([document.fonts.load('800 30px Changa'),document.fonts.load('30px Lalezar')])}catch(e){}
+ const W=1754,H=1240,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.direction='rtl';
+ const FB='Changa,Cairo,Tahoma,sans-serif',FH='Lalezar,Changa,Tahoma,sans-serif',EM='#0b3d31',GD='#c8921f',IN='#14231f',MU='#5b6f67';
+ const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+ const tx=(t,x,y,sz,col,font,al)=>{c.font=sz+'px '+font;c.fillStyle=col;c.textAlign=al||'right';c.fillText(t,x,y)};
+ c.fillStyle='#fbf8ef';c.fillRect(0,0,W,H);
+ // header
+ let g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,'#0e5a46');g.addColorStop(1,'#04221c');c.fillStyle=g;c.fillRect(0,0,W,168);
+ c.fillStyle=GD;c.fillRect(0,168,W,6);
+ const lg=nl?null:await gimg('icon-192.png');if(lg){c.save();rr(W-48-104,32,104,104,26);c.clip();c.drawImage(lg,W-48-104,32,104,104);c.restore()}
+ tx('برنامجي الغذائي',W-48-104-24,88,66,'#fbe9a6',FH);
+ tx('LeanFuel · خطة 7 أيام للحفاظ على الكتلة العضلية بلا دهون',W-48-104-24,134,27,'#a9c2b8',FB);
+ const GL={cut:'تنشيف',keep:'تثبيت',bulk:'بناء نظيف'}[LAST.goal];
+ tx(new Date().toLocaleDateString('ar-DZ'),48,78,28,'#fbe9a6',FB,'left');tx('الهدف: '+GL,48,122,30,'#e8b84a',FH,'left');
+ // stat cards
+ const cw=(W-96-5*16)/6,cy=200,ch=150;
+ const water=(LAST.w*.035+(LAST.af>=1.55?.5:0)).toFixed(1);
+ const cards=[['السعرات اليومية',Math.round(T.k),'سعرة',null,1],['بروتين',Math.round(T.p)+' غ',(T.p/LAST.w).toFixed(1)+' غ/كغ',T.p*4/T.k,0,'#c8921f'],['كربوهيدرات',Math.round(T.c)+' غ',Math.round(T.c*4/T.k*100)+'% من السعرات',T.c*4/T.k,0,'#2f8a64'],['دهون',Math.round(T.f)+' غ',Math.round(T.f*9/T.k*100)+'% من السعرات',T.f*9/T.k,0,'#d2742a'],['الماء يوميًا',water+' ل','≈ 35 مل/كغ',null,0],['الألياف',Math.round(T.k*14/1000)+' غ','14 غ لكل 1000 سعرة',null,0]];
+ cards.forEach((d,i)=>{const x=W-48-(i+1)*cw-i*16;rr(x,cy,cw,ch,24);if(d[4]){let gg=c.createLinearGradient(x,cy,x+cw,cy+ch);gg.addColorStop(0,'#0e5a46');gg.addColorStop(1,'#04221c');c.fillStyle=gg;c.fill()}else{c.fillStyle='#fff';c.fill();c.strokeStyle='#e4dcc3';c.lineWidth=2;c.stroke()}
+  const dk=!!d[4];tx(d[0],x+cw-20,cy+36,23,dk?'#a9c2b8':MU,FB);tx(String(d[1]),x+cw-20,cy+96,dk?62:50,dk?'#fbe9a6':EM,FH);tx(d[2],x+cw-20,cy+128,19,dk?'#a9c2b8':MU,FB);
+  if(d[3]!=null){rr(x+20,cy+ch-14,cw-40,7,4);c.fillStyle='#eee7d2';c.fill();rr(x+20+(cw-40)*(1-d[3]),cy+ch-14,(cw-40)*d[3],7,4);c.fillStyle=d[5];c.fill()}});
+ // profile line
+ const SX=LAST.sex==='m'?'ذكر':'أنثى';
+ tx('الجنس: '+SX+'   ·   العمر: '+LAST.age+' سنة   ·   الوزن: '+LAST.w+' كغ   ·   الطول: '+LAST.h+' سم'+(LAST.bf?'   ·   الدهون: '+LAST.bf+'%':'')+'   ·   الأيض الأساسي: '+Math.round(LAST.bmr)+'   ·   الاحتياج الكلي: '+Math.round(LAST.tdee)+' سعرة',W-48,382,24,IN,FB);
+ // table
+ const nM=PLAN[0].length,tx0=48,ty=410,tw=W-96,lw=158,dw=(tw-lw)/7,hh=84,bottom=1128,rh=(bottom-ty-hh-8)/nM;
+ const mx=Math.max(...PLAN.flat().map(m=>m.rows.length)),lh=Math.min(30,(rh-36)/mx),fs0=lh*.78;
+ for(let d=0;d<7;d++){const x=W-48-lw-(d+1)*dw,dk=PLAN[d].reduce((a,m)=>a+m.t.k,0);rr(x+4,ty,dw-8,hh,18);let gg=c.createLinearGradient(x,ty,x,ty+hh);gg.addColorStop(0,'#0e5a46');gg.addColorStop(1,'#0b3d31');c.fillStyle=gg;c.fill();
+  c.textAlign='center';tx('اليوم '+(d+1),x+dw/2,ty+38,32,'#fbe9a6',FH,'center');tx(Math.round(dk)+' سعرة',x+dw/2,ty+68,20,'#a9c2b8',FB,'center')}
+ for(let m=0;m<nM;m++){const y=ty+hh+8+m*rh;
+  rr(tx0,y,tw,rh-6,18);c.fillStyle=m%2?'#f4efdc':'#fff';c.fill();c.strokeStyle='#e4dcc3';c.lineWidth=1.5;c.stroke();
+  const lx=W-48-lw;rr(lx+4,y+4,lw-12,rh-14,16);let gg=c.createLinearGradient(lx,y,lx,y+rh);gg.addColorStop(0,'#c8921f');gg.addColorStop(1,'#a8601f');c.fillStyle=gg;c.fill();
+  tx(PLAN[0][m].nm,lx+lw/2-2,y+rh/2-2,30,'#fff',FH,'center');tx('≈ '+Math.round(PLAN[0][m].t.k)+' سعرة',lx+lw/2-2,y+rh/2+26,19,'#fff6d6',FB,'center');
+  for(let d=0;d<7;d++){const x=W-48-lw-(d+1)*dw;if(d>0||true){c.strokeStyle='#e9e1c8';c.lineWidth=1;c.beginPath();c.moveTo(x+dw,y+10);c.lineTo(x+dw,y+rh-16);c.stroke()}
+   PLAN[d][m].rows.forEach(([f,gm],ri)=>{const ly=y+20+lh*(ri+.78),am=f.u?(gm/f.u)+' '+f.ul:gm+'غ';let fs=fs0;c.font='700 '+fs+'px '+FB;const aw=c.measureText(am).width,av=dw-26-aw-8;let nm=SHORT(f.n);while(c.measureText(nm).width>av&&fs>11){fs--;c.font='600 '+fs+'px '+FB}
+    tx(nm,x+dw-12,ly,fs,IN,FB);tx(am,x+12,ly,Math.min(fs0,fs+1),GD,FB,'left')})}}
+ // footer
+ c.fillStyle=GD;c.fillRect(48,1146,W-96,3);
+ tx('نصائح: اشرب الماء بانتظام  ·  وزّن الطعام بعد الطبخ  ·  تمرّن بالأثقال 3–5 مرات أسبوعيًا  ·  نم 7–9 ساعات  ·  ثبّت وزنك ولا تنزل أكثر من 0.7% أسبوعيًا',W-48,1188,23,EM,FB);
+ tx('للمعلومة العامة وليست بديلًا عن الاستشارة الطبية  ·  المصادر: Mifflin-St Jeor · ISSN 2017 · Morton 2018 · Helms 2014 · USDA',W-48,1222,18,MU,FB);
+ tx('LeanFuel',48,1196,40,EM,FH,'left');
+ return cv}
+function pdfFromJpeg(by,w,h){const en=new TextEncoder(),parts=[],xr=[];let off=0;const push=d=>{const u=typeof d==='string'?en.encode(d):d;parts.push(u);off+=u.length};
+ push('%PDF-1.4\n');const obj=(n,b)=>{xr[n]=off;push(n+' 0 obj\n'+b+'\nendobj\n')};
+ obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
+ obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 842 595]/Resources<</XObject<</Im 4 0 R>>>>/Contents 5 0 R>>');
+ xr[4]=off;push('4 0 obj\n<</Type/XObject/Subtype/Image/Width '+w+'/Height '+h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+by.length+'>>\nstream\n');push(by);push('\nendstream\nendobj\n');
+ const k='q 842 0 0 595 0 0 cm /Im Do Q';obj(5,'<</Length '+k.length+'>>\nstream\n'+k+'\nendstream');
+ const xo=off;let x='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)x+=String(xr[i]).padStart(10,'0')+' 00000 n \n';
+ push(x+'trailer\n<</Size 6/Root 1 0 R/Info<<>>>>\nstartxref\n'+xo+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
+let PB=null,PI=null;
+async function openReport(){if(!T||!PLAN.length||!LAST)return;const b=$('dl'),t=b.textContent;b.textContent='…جارٍ إعداد الملف';b.disabled=true;
+ try{let cv=await report();try{PI=await new Promise((r,j)=>{try{cv.toBlob(r,'image/jpeg',.93)}catch(e){j(e)}})}catch(e){cv=await report(true);PI=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93))}PB=pdfFromJpeg(new Uint8Array(await PI.arrayBuffer()),cv.width,cv.height);$('pvimg').src=URL.createObjectURL(PI);$('pvimg').classList.remove('z');$('pdfm').classList.add('on')}catch(e){alert('تعذّر إنشاء الملف، أعد المحاولة.')}
+ b.textContent=t;b.disabled=false}
+async function saveBlob(b,name,type){const f=new File([b],name,{type});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'برنامجي الغذائي – LeanFuel'});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)}
+$('pdfsave').onclick=()=>PB&&saveBlob(PB,'LeanFuel-Plan.pdf','application/pdf');
+$('imgsave').onclick=()=>PI&&saveBlob(PI,'LeanFuel-Plan.jpg','image/jpeg');
+$('pdfopen').onclick=()=>{if(PB)location.href=URL.createObjectURL(PB)};
+$('pdfx').onclick=()=>$('pdfm').classList.remove('on');
+$('pvimg').onclick=e=>e.target.classList.toggle('z');
 
 /* استرجاع البيانات */
 try{const p=JSON.parse(localStorage.getItem('lf_p'));if(p){S.sex=p.sex;S.goal=p.goal;S.mc=p.mc;$('age').value=p.age;$('wt').value=p.w;$('ht').value=p.h;$('bf').value=p.bf;$('act2').value=p.af;
