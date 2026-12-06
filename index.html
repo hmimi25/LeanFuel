@@ -79,7 +79,7 @@ select option{background:#0b3d31}
     <input id="code" placeholder="XXXX-XXXX-XXXX" maxlength="14" autocomplete="off" autocapitalize="characters">
     <div class="err" id="lerr"></div>
     <button class="btn" id="act" style="margin-top:8px">تفعيل الاشتراك</button>
-    <p class="hint">لا تملك كودًا؟ تواصل مع المشرف للحصول على اشتراكك.</p>
+    <p class="hint">كل كود يعمل مرة واحدة وعلى حساب واحد فقط. يلزم اتصال بالإنترنت عند التفعيل. لا تملك كودًا؟ تواصل مع المشرف.</p>
   </div>
 </section>
 
@@ -129,7 +129,7 @@ select option{background:#0b3d31}
       <button class="btn o" id="shuf">🔀 غيّر الوجبات</button>
       <button class="btn" id="dl">⬇ تحميل الخطة PDF</button>
     </div>
-    <p class="hint">الكميات للأطعمة المطبوخة (ما عدا الشوفان والمكسرات والزيت والواي). في المطبخ: وزّن بعد الطبخ.</p>
+    <p class="hint">أطعمة بسيطة ومتوفرة في السوق الجزائري وبأسعار في المتناول. الكميات للأطعمة المطبوخة (ما عدا الخبز والتمر والكاوكاو والزيت). في المطبخ: وزّن بعد الطبخ.</p>
   </section>
 </div>
 
@@ -157,59 +157,67 @@ select option{background:#0b3d31}
 </main>
 </div>
 
+<script src="config.js"></script>
 <script>
-/* ===== الاشتراك ===== */
-const SALT='95bcd76db1baa483';
-const REVOKED=[]; // ضع هنا الأكواد الملغاة بين علامتي اقتباس
-const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',DUR={A:30,B:90,C:365,D:0};
-const hh=s=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
-const chk=b=>{let n=hh(b+SALT),o='';for(let i=0;i<4;i++){o+=AL[n%32];n=Math.floor(n/32)}return o};
+/* ===== الاشتراك (كود لمرة واحدة عبر Firebase) ===== */
 const $=id=>document.getElementById(id);
+const DEV=(()=>{let d=localStorage.getItem('lf_dev');if(!d){d=Array.from(crypto.getRandomValues(new Uint8Array(14)),x=>(x%36).toString(36)).join('');localStorage.setItem('lf_dev',d)}return d})();
+const DBU=(typeof DB_URL!=='undefined'?DB_URL:'').replace(/\/$/,'');
+const dbOk=()=>/^https:\/\//.test(DBU);
+const cu=c=>DBU+'/codes/'+c;
+const getC=async c=>{const r=await fetch(cu(c)+'.json');if(!r.ok)throw 0;return r.json()};
 const getAct=()=>{try{return JSON.parse(localStorage.getItem('lf_act'))}catch(e){return null}};
-function valid(c){const p=c.split('-');if(p.length!=3||p.some(x=>x.length!=4))return null;if(REVOKED.includes(c)||!(p[0][0] in DUR))return null;return chk(p[0]+p[1])===p[2]?DUR[p[0][0]]:null}
-function status(){const a=getAct();if(!a)return false;if(REVOKED.includes(a.code))return false;if(a.exp&&Date.now()>a.exp)return false;return true}
+const status=()=>{const a=getAct();return !!a&&!(a.exp&&Date.now()>a.exp)};
 function show(){const ok=status();$('lock').classList.toggle('hide',ok);$('app').classList.toggle('hide',!ok);if(ok){const a=getAct();$('sub').textContent=a.exp?'الاشتراك ساري حتى '+new Date(a.exp).toLocaleDateString('ar-DZ'):'اشتراك دائم ✓'}}
+async function verify(){const a=getAct();if(!a||!dbOk()||!navigator.onLine)return;try{const r=await getC(a.code);if(!r||r.revoked||!r.claim||r.claim.dev!==DEV){localStorage.removeItem('lf_act');show()}}catch(e){}}
 $('code').oninput=e=>{let v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);e.target.value=v.match(/.{1,4}/g)?.join('-')||''};
-$('act').onclick=()=>{const c=$('code').value.trim(),d=valid(c);if(d===null){$('lerr').textContent='الكود غير صحيح أو ملغى. تأكد منه وأعد المحاولة.';return}localStorage.setItem('lf_act',JSON.stringify({code:c,exp:d?Date.now()+d*864e5:0}));$('lerr').textContent='';show()};
-$('out').onclick=()=>{if(confirm('تسجيل الخروج؟ ستحتاج الكود لإعادة الدخول.')){localStorage.removeItem('lf_act');show()}};
+$('act').onclick=async()=>{const c=$('code').value.trim(),e=$('lerr'),b=$('act');
+ if(!dbOk()){e.textContent='لم يتم ربط قاعدة البيانات بعد (راجع README).';return}
+ if(c.length!==14){e.textContent='أدخل الكود كاملًا (12 رمزًا).';return}
+ b.disabled=true;e.textContent='جارٍ التحقق…';
+ try{let r=await getC(c);
+  if(!r||typeof r.dur!=='number'||r.revoked){e.textContent='الكود غير صحيح أو ملغى.';b.disabled=false;return}
+  if(!r.claim){await fetch(cu(c)+'/claim.json',{method:'PUT',body:JSON.stringify({t:{'.sv':'timestamp'},dev:DEV})});r=await getC(c)}
+  if(!r||!r.claim||r.claim.dev!==DEV){e.textContent='هذا الكود مستعمل من قبل. كل كود يعمل مرة واحدة وعلى حساب واحد فقط.';b.disabled=false;return}
+  const exp=r.dur?r.claim.t+r.dur*864e5:0;
+  if(exp&&Date.now()>exp){e.textContent='انتهى اشتراك هذا الكود.';b.disabled=false;return}
+  localStorage.setItem('lf_act',JSON.stringify({code:c,exp}));e.textContent='';show()
+ }catch(x){e.textContent='تعذّر الاتصال. تحقق من الإنترنت وأعد المحاولة.'}
+ b.disabled=false};
+$('out').onclick=()=>{if(confirm('تسجيل الخروج؟ يبقى الكود مرتبطًا بهذا الجهاز ويمكنك إعادة إدخاله هنا فقط.')){localStorage.removeItem('lf_act');show()}};
 
 /* ===== قاعدة الأطعمة (لكل 100 غ – USDA تقريبي) =====
  r: P بروتين / C كربوهيدرات / F دهون / V خضار | s: b فطور, m رئيسية, s سناك | u: وحدة */
 const FD=[
-{n:'صدر دجاج مشوي',k:165,p:31,c:0,f:3.6,r:'P',s:'m'},
-{n:'لحم بقر قليل الدهن',k:180,p:27,c:0,f:7.5,r:'P',s:'m'},
-{n:'ديك رومي مشوي',k:135,p:30,c:0,f:1,r:'P',s:'m'},
-{n:'سمك المرلان (merlu)',k:105,p:22,c:0,f:1.3,r:'P',s:'m'},
-{n:'سلمون مشوي',k:206,p:22,c:0,f:12,r:'P',s:'m'},
+{n:'صدر دجاج',k:165,p:31,c:0,f:3.6,r:'P',s:'m'},
+{n:'فخذ دجاج بلا جلد',k:209,p:26,c:0,f:10.9,r:'P',s:'m'},
+{n:'لحم بقر أو غنم قليل الدهن',k:180,p:27,c:0,f:7.5,r:'P',s:'m'},
+{n:'كبدة مطبوخة',k:175,p:27,c:5,f:4.7,r:'P',s:'m'},
 {n:'سردين',k:208,p:25,c:0,f:11,r:'P',s:'m'},
-{n:'تونة في الماء',k:116,p:26,c:0,f:.8,r:'P',s:'m'},
-{n:'بيض كامل',k:143,p:12.6,c:.7,f:9.5,r:'P',s:'b',u:50,ul:'بيضة'},
-{n:'لبن يوناني 0%',k:59,p:10,c:3.6,f:.4,r:'P',s:'bs'},
-{n:'جبن قريش',k:90,p:12,c:3.4,f:2.5,r:'P',s:'bs'},
-{n:'بروتين واي',k:400,p:80,c:8,f:6,r:'P',s:'s',u:30,ul:'مغرفة'},
+{n:'سمك أبيض (مرلان)',k:105,p:22,c:0,f:1.3,r:'P',s:'m'},
+{n:'تونة معلبة',k:116,p:26,c:0,f:.8,r:'P',s:'ms'},
+{n:'بيض (مسلوق أو عجة)',k:143,p:12.6,c:.7,f:9.5,r:'P',s:'bms',u:50,ul:'بيضة'},
+{n:'ياغورت طبيعي',k:63,p:5.3,c:7,f:1.6,r:'P',s:'bs'},
 {n:'أرز مطبوخ',k:130,p:2.7,c:28,f:.3,r:'C',s:'m'},
 {n:'كسكس مطبوخ',k:112,p:3.8,c:23,f:.2,r:'C',s:'m'},
-{n:'برغل مطبوخ',k:83,p:3.1,c:18.6,f:.2,r:'C',s:'m'},
-{n:'بطاطا مسلوقة',k:87,p:1.9,c:20,f:.1,r:'C',s:'m'},
-{n:'بطاطا حلوة مشوية',k:90,p:2,c:21,f:.2,r:'C',s:'m'},
 {n:'معكرونة مطبوخة',k:158,p:5.8,c:31,f:.9,r:'C',s:'m'},
+{n:'بطاطا مسلوقة',k:87,p:1.9,c:20,f:.1,r:'C',s:'m'},
 {n:'عدس مطبوخ',k:116,p:9,c:20,f:.4,r:'C',s:'m'},
 {n:'حمص مطبوخ',k:164,p:8.9,c:27,f:2.6,r:'C',s:'m'},
+{n:'لوبيا بيضاء مطبوخة',k:139,p:9.7,c:25,f:.5,r:'C',s:'m'},
 {n:'فول مطبوخ',k:110,p:7.6,c:19.7,f:.4,r:'C',s:'m'},
-{n:'شوفان (جاف)',k:389,p:16.9,c:66,f:6.9,r:'C',s:'b'},
-{n:'خبز كامل',k:247,p:13,c:41,f:3.4,r:'C',s:'b'},
-{n:'موز',k:89,p:1.1,c:23,f:.3,r:'C',s:'bs'},
+{n:'خبز',k:265,p:9,c:49,f:3.2,r:'C',s:'bms'},
 {n:'تمر',k:277,p:1.8,c:75,f:.2,r:'C',s:'bs'},
+{n:'موز',k:89,p:1.1,c:23,f:.3,r:'C',s:'bs'},
 {n:'تفاح',k:52,p:.3,c:14,f:.2,r:'C',s:'s'},
-{n:'زيت زيتون',k:884,p:0,c:0,f:100,r:'F',s:'bm'},
-{n:'أفوكادو',k:160,p:2,c:9,f:15,r:'F',s:'m'},
-{n:'لوز',k:579,p:21,c:22,f:50,r:'F',s:'bms'},
-{n:'جوز',k:654,p:15,c:14,f:65,r:'F',s:'bs'},
-{n:'زبدة فول سوداني',k:588,p:25,c:20,f:50,r:'F',s:'bs'},
-{n:'سلطة خضراء (طماطم، خيار، خس)',k:20,p:1,c:4,f:.2,r:'V',s:'m'},
-{n:'بروكلي مطبوخ',k:35,p:2.4,c:7,f:.4,r:'V',s:'m'},
+{n:'برتقال',k:47,p:.9,c:12,f:.1,r:'C',s:'s'},
+{n:'زيت زيتون أو زيت المائدة',k:884,p:0,c:0,f:100,r:'F',s:'bm'},
+{n:'كاوكاو (فول سوداني)',k:567,p:26,c:16,f:49,r:'F',s:'bms'},
+{n:'سلطة طماطم وخيار',k:20,p:1,c:4,f:.2,r:'V',s:'m'},
 {n:'كوسة مطبوخة',k:17,p:1.2,c:3.1,f:.3,r:'V',s:'m'},
+{n:'جزر مطبوخ',k:35,p:.8,c:8,f:.2,r:'V',s:'m'},
 {n:'سبانخ مطبوخة',k:23,p:3,c:3.6,f:.3,r:'V',s:'m'},
+{n:'قرنبيط مطبوخ',k:25,p:1.9,c:5,f:.3,r:'V',s:'m'},
 {n:'فاصولياء خضراء',k:35,p:1.9,c:7.9,f:.3,r:'V',s:'m'}];
 const IC={P:'🍗',C:'🍚',F:'🫒',V:'🥗'};
 const MN={3:[['الفطور',.3,'b'],['الغداء',.4,'m'],['العشاء',.3,'m']],4:[['الفطور',.25,'b'],['الغداء',.35,'m'],['وجبة خفيفة',.15,'s'],['العشاء',.25,'m']],5:[['الفطور',.22,'b'],['وجبة خفيفة',.12,'s'],['الغداء',.3,'m'],['عصرونية',.13,'s'],['العشاء',.23,'m']]};
@@ -234,8 +242,11 @@ function makePlan(){
         gp=Math.max(0,(P-vP-gc*cb.p/100-gf*ft.p/100)/pr.p*100)}
       const q=(x,g,max)=>{g=Math.min(g,max);const u=x.u||5;return Math.round(g/u)*u};
       const mn=x=>x.u||(x.r==='F'?5:x.r==='C'?10:20);
-      const rows=[[pr,q(pr,gp,400)],[c1,q(c1,gc/2,350)],[c2,q(c2,gc/2,350)],[ft,q(ft,gf,ft.f<20?200:60)]].filter(a=>a[1]>=mn(a[0]));
+      let rows=[[pr,q(pr,gp,400)],[c1,q(c1,gc/2,350)],[c2,q(c2,gc/2,350)],[ft,q(ft,gf,ft.f<20?200:60)]].filter(a=>a[1]>=mn(a[0]));
       if(veg)rows.push([veg,vg]);
+      for(let it=0;it<3;it++){let k=0;rows.forEach(([x,g])=>k+=x.k*g/100);const dl=T.k*share-k;if(Math.abs(dl)<30)break;
+        [c1,c2].forEach(x=>{const r=rows.find(a=>a[0]===x);if(r)r[1]=Math.max(0,Math.min(400,Math.round((r[1]+dl/cb.k*50)/5)*5));else if(dl>0){const g=Math.min(400,Math.round(dl/cb.k*50/5)*5);if(g>=10)rows.push([x,g])}})}
+      rows=rows.filter(a=>a[1]>0);
       const t={k:0,p:0,c:0,f:0};
       rows.forEach(([x,g])=>{t.k+=x.k*g/100;t.p+=x.p*g/100;t.c+=x.c*g/100;t.f+=x.f*g/100});
       meals.push({nm,rows,t})}
@@ -283,7 +294,7 @@ $('inst').onclick=async()=>{if(dp){dp.prompt();dp=null}else alert('لتثبيت 
 /* استرجاع البيانات */
 try{const p=JSON.parse(localStorage.getItem('lf_p'));if(p){S.sex=p.sex;S.goal=p.goal;S.mc=p.mc;$('age').value=p.age;$('wt').value=p.w;$('ht').value=p.h;$('bf').value=p.bf;$('act2').value=p.af;
  [['sex',p.sex],['goal',p.goal],['mc',p.mc]].forEach(([id,v])=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==v)))}}catch(e){}
-show();
+show();verify();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 </script>
 </body>
