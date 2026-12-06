@@ -1,19 +1,6 @@
-LeanFuel - خطوات التشغيل (مرة واحدة فقط)
-
-أ) ربط الأكواد بقاعدة بيانات مجانية (Firebase) لتعمل كل كود مرة واحدة:
-1) ادخل console.firebase.google.com بحساب جوجل > Create project (أي اسم، عطّل Analytics).
-2) من القائمة: Build > Realtime Database > Create Database > اختر Start in locked mode.
-3) تبويب Rules: امسح المحتوى والصق محتوى ملف firebase-rules.json ثم Publish.
-4) تبويب Data: النقاط الثلاث (⋮) > Import JSON > اختر ملف codes-import.json (ملف المشرف).
-5) انسخ رابط قاعدة البيانات الظاهر أعلى تبويب Data (يشبه https://xxxx-default-rtdb.firebaseio.com).
-6) افتح config.js وضع الرابط مكان PUT_YOUR_URL_HERE (بين علامتي الاقتباس، دون / في النهاية).
-
-ب) النشر على GitHub Pages:
-1) مستودع جديد Public > Add file > Upload files: ارفع كل ملفات الزيب (7 ملفات).
-2) Settings > Pages > Deploy from a branch > main / root > Save.
-3) الرابط: https://اسمك.github.io/اسم-المستودع/
-
-إدارة الأكواد من Firebase > Data > codes:
-- لإلغاء كود: أضف تحته revoked = true (أو احذفه).
-- لتحرير كود علقت على جهاز: احذف العقدة claim تحت الكود.
-- لا ترفع codes-import.json ولا codes-list.txt إلى GitHub.
+LeanFuel - ملفات التطبيق (كلها في مجلد واحد، 45 ملفًا)
+ارفعها كلها إلى مستودع GitHub (Add file > Upload files > Commit changes). الملفات ذات الأسماء الموجودة تُستبدل تلقائيًا.
+- index.html: التطبيق | config.js: رابط Firebase | sw.js, manifest.webmanifest: التثبيت
+- bg.mp4 / bgb.mp4 / bg.jpg: فيديو الخلفية (واضح للشاشة الأولى، وضبابي للشاشات الداخلية)
+- s1..s6.jpg: الصور المتحركة | f-*.jpg: أيقونات الأطعمة
+لا ترفع codes-list.txt ولا codes-import.json.
