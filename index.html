@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LeanFuel – وقود العضلات</title>
 <meta name="theme-color" content="#020604">
+<script>try{["lf_dev","lf_act","lf_start"].forEach(k=>{if(!localStorage.getItem(k)){const m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));if(m)localStorage.setItem(k,decodeURIComponent(m[1]))}})}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -19,7 +20,7 @@ body{font-family:Cairo,Tahoma,"Segoe UI",system-ui,sans-serif;color:var(--tx);mi
 .veil{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(0,6,3,.55),rgba(0,6,3,.25) 35%,rgba(0,6,3,.88));transition:.9s}
 body.in .veil{background:linear-gradient(180deg,rgba(0,6,3,.55),rgba(0,6,3,.7))}
 .w{max-width:480px;margin:auto;padding:0 18px}
-.gl{background:var(--gl);border:1px solid var(--ln);border-radius:28px;backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.gl{background:var(--gl);border:1px solid var(--ln);border-radius:28px;backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
 .card{padding:20px;margin:14px 0}
 h2{font-size:1.05rem;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 h2:before{content:"";width:6px;height:18px;border-radius:4px;background:linear-gradient(var(--cream),var(--gold),var(--cu))}
@@ -66,7 +67,7 @@ select option{background:#06150d}
 .pg{display:none;animation:in .5s cubic-bezier(.2,.8,.2,1)}
 .pg.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(env(safe-area-inset-bottom),14px);width:calc(100% - 36px);max-width:420px;display:flex;padding:7px;gap:6px;border-radius:30px;z-index:20;background:rgba(3,12,8,.8);border:1px solid var(--ln);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(env(safe-area-inset-bottom),14px);width:calc(100% - 36px);max-width:420px;display:flex;padding:7px;gap:6px;border-radius:30px;z-index:20;background:rgba(3,12,8,.8);border:1px solid var(--ln);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px rgba(0,0,0,.5)}
 .nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;font-size:.7rem;color:var(--mu);background:none;border:0;border-radius:24px;padding:9px 0;cursor:pointer;transition:.3s}
 .nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav button.on{color:#02130a;font-weight:800;background:linear-gradient(135deg,var(--cream),var(--gold) 55%,var(--cu));box-shadow:0 6px 18px rgba(57,255,110,.35)}
@@ -206,7 +207,7 @@ label{font-size:.85rem}
 .certs::-webkit-scrollbar{display:none}
 .certs img{flex:0 0 78%;scroll-snap-align:center;border-radius:18px;border:1px solid var(--ln);box-shadow:0 10px 26px rgba(0,0,0,.5);cursor:zoom-in;background:#fff}
 .actbar{position:fixed;bottom:0;left:0;right:0;z-index:40;padding:26px 14px max(env(safe-area-inset-bottom),14px);background:linear-gradient(transparent,rgba(0,0,0,.92) 45%)}
-.ab2{max-width:480px;margin:auto;padding:10px;border-radius:26px;background:rgba(3,12,8,.82);border:1px solid rgba(57,255,110,.35);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -8px 40px rgba(57,255,110,.14)}
+.ab2{max-width:480px;margin:auto;padding:10px;border-radius:26px;background:rgba(3,12,8,.82);border:1px solid rgba(57,255,110,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 -8px 40px rgba(57,255,110,.14)}
 .abr2{display:flex;gap:8px}
 .abr2 input{flex:1;min-width:0;padding:12px;font-size:1rem;border-radius:18px;text-align:center;letter-spacing:.16em;direction:ltr;text-transform:uppercase}
 .abr2 .btn{width:auto;flex:0 0 96px;padding:12px;font-size:1.1rem;border-radius:18px}
@@ -238,11 +239,17 @@ html,body{overflow-x:hidden;max-width:100%}
 .nm small{display:block;white-space:normal;line-height:1.35}
 .meal{overflow:hidden}
 .it{max-width:100%}
+.lite .gl,.lite .nav,.lite .tile,.lite .ab2,.lite .sp,.lite .ins{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(4,14,9,.93)!important}
+.lite .rw svg,.lite .brand img,.lite .lg0,.lite .hero .btn{animation:none!important;filter:none!important}
+.lite .bgv{transform:none!important}.lite .pd .it,.lite .pd .meal{animation-duration:.01s!important;animation-delay:0s!important}
+.pd .meal{content-visibility:auto;contain-intrinsic-size:auto 280px}
+img{decoding:async}
+.renew{margin:10px 0;padding:14px 16px;border-color:rgba(57,255,110,.5)}.renew b{color:var(--gold)}.renew .btn{margin-top:10px;font-size:1rem;padding:12px}
 </style>
 </head>
 <body>
 <video id="v1" class="bgv" src="bg.mp4" poster="bg.jpg" autoplay muted loop playsinline preload="auto"></video>
-<video id="v2" class="bgv off" src="bgb.mp4" poster="bg.jpg" muted loop playsinline preload="auto"></video>
+<video id="v2" class="bgv off" src="bgb.mp4" poster="bg.jpg" muted loop playsinline preload="metadata"></video>
 <div class="veil"></div>
 
 <section id="lock" class="hide">
@@ -271,7 +278,7 @@ html,body{overflow-x:hidden;max-width:100%}
  </section>
  <section class="rv"><h2>نتائج حقيقية</h2><div class="car" id="car"><div class="ci"><img src="r1.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="r2.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="r3.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="r4.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="r5.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="phys.jpg" alt="" loading="lazy"><span>نتيجة أحد المتدرّبين</span></div><div class="ci"><img src="chat.jpg" alt="" loading="lazy"><span>رسالة من أحد المتدرّبين</span></div><div class="ci"><img src="sem.jpg" alt="" loading="lazy"><span>من ندواتنا</span></div></div><div class="dots" id="dots"></div></section>
  <section class="rv"><h2>شهاداتنا</h2><div class="certs"><img src="cert1.jpg" alt="ISSA Certified Personal Trainer"><img src="cert2.jpg" alt="ISSA Nutritionist"><img src="cert3.jpg" alt="IFBB Personal Fitness Trainer"></div><p class="hint" style="text-align:center">المس الشهادة لتكبيرها</p></section>
- <section class="gl card rv" style="text-align:center"><h2 style="justify-content:center">جاهز للبدء؟</h2><p class="hint" style="font-size:.95rem">أدخل كود الاشتراك في الشريط بالأسفل لتفعيل تطبيقك. كل كود يعمل مرة واحدة وعلى حساب واحد فقط. تواصل مع المدرّب للحصول على كودك.</p></section>
+ <section class="gl card rv" style="text-align:center"><h2 style="justify-content:center">جاهز للبدء؟</h2><p id="wal" class="hide"></p><p class="hint" style="font-size:.95rem">أدخل كود الاشتراك في الشريط بالأسفل لتفعيل تطبيقك. كل كود يعمل مرة واحدة وعلى حساب واحد فقط. تواصل مع المدرّب للحصول على كودك.</p></section>
 </div>
 <div class="actbar"><div class="ab2"><div class="err" id="lerr"></div><div class="abr2"><input id="code" placeholder="XXXX-XXXX-XXXX" maxlength="14" autocomplete="off" autocapitalize="characters"><button class="btn" id="act">تفعيل</button></div></div></div>
 </section>
@@ -279,6 +286,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <main id="app" class="w hide">
 <header class="top"><div class="who"><img src="icon-192.png" alt=""><div><small>مرحبًا بك 👋</small><b>LeanFuel</b></div></div><span class="pill" id="sub"></span></header>
 
+<div id="renew" class="gl card renew hide"></div>
 <section class="pg on" id="pg1">
  <div class="gl card" id="frm">
   <h2>بياناتك</h2>
@@ -330,20 +338,9 @@ html,body{overflow-x:hidden;max-width:100%}
 
 <section class="pg" id="pg3">
  <div class="gl card"><h2>حسابي</h2>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn o s" id="inst">📲 تثبيت التطبيق</button><button class="btn o s" id="out">تسجيل الخروج</button></div>
-  <p class="hint">يبقى الكود مرتبطًا بهذا الجهاز بعد الخروج.</p></div>
- <div class="gl card"><h2>المصادر العلمية</h2>
-  <ul class="src">
-    <li>Mifflin MD et al., Am J Clin Nutr 1990 – معادلة معدل الأيض الأساسي.</li>
-    <li>Katch & McArdle – معادلة الأيض بالكتلة الخالية من الدهون.</li>
-    <li>Jäger R et al., ISSN Position Stand: Protein and Exercise, 2017.</li>
-    <li>Morton RW et al., Br J Sports Med 2018 – البروتين وبناء العضلات.</li>
-    <li>Helms ER et al., J Int Soc Sports Nutr 2014 – بروتين مرحلة التنشيف.</li>
-    <li>Garthe I et al., Int J Sport Nutr Exerc Metab 2011 – معدل نزول الوزن وحفظ العضلات.</li>
-    <li>IOM/NASEM – الألياف 14 غ لكل 1000 سعرة؛ الماء ≈ 35 مل/كغ.</li>
-    <li>USDA FoodData Central – القيم الغذائية (تقريبية).</li>
-  </ul>
-  <p class="hint">للمعلومة العامة فقط وليست بديلًا عن الاستشارة الطبية. استشر طبيبًا إن كنت مريضًا أو حاملًا أو تحت 18 سنة.</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn o s" id="inst">📲 تثبيت التطبيق</button></div>
+  <p class="hint" id="subinfo"></p><p class="hint">كودك محفوظ على هذا الجهاز، ويبقى مفعّلًا حتى انتهاء اشتراكك.</p></div>
+ <div class="gl card"><p class="hint">للمعلومة العامة فقط وليست بديلًا عن الاستشارة الطبية. استشر طبيبًا إن كنت مريضًا أو حاملًا أو تحت 18 سنة.</p></div>
 </section>
 
 <nav class="nav">
@@ -363,18 +360,27 @@ html,body{overflow-x:hidden;max-width:100%}
 
 /* ===== الاشتراك (كود لمرة واحدة عبر Firebase) ===== */
 const $=id=>document.getElementById(id);
-const DEV=(()=>{let d=localStorage.getItem('lf_dev');if(!d){d=Array.from(crypto.getRandomValues(new Uint8Array(14)),x=>(x%36).toString(36)).join('');localStorage.setItem('lf_dev',d)}return d})();
+const pst=(k,v)=>{try{localStorage.setItem(k,v);document.cookie=k+'='+encodeURIComponent(v)+';max-age=34560000;path=/;SameSite=Lax'}catch(e){}};
+const DEV=(()=>{let d=localStorage.getItem('lf_dev');if(!d)d=Array.from(crypto.getRandomValues(new Uint8Array(14)),x=>(x%36).toString(36)).join('');pst('lf_dev',d);return d})();
+['lf_act','lf_start'].forEach(k=>{const v=localStorage.getItem(k);if(v)pst(k,v)});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const DBU=(typeof DB_URL!=='undefined'?DB_URL:'').replace(/\/$/,'');
 const dbOk=()=>/^https:\/\//.test(DBU);
 const cu=c=>DBU+'/codes/'+c;
 const getC=async c=>{const r=await fetch(cu(c)+'.json');if(!r.ok)throw 0;return r.json()};
 const getAct=()=>{try{return JSON.parse(localStorage.getItem('lf_act'))}catch(e){return null}};
 const status=()=>{const a=getAct();return !!a&&!(a.exp&&Date.now()>a.exp)};
-const LIM={30:1,90:2};
+const LIM={30:1,90:2};let SRVQ=null;
+async function srvCount(){const a=getAct();if(!a||!LIM[a.d]||!dbOk())return null;const st=a.st||Date.now(),p=Math.floor((Date.now()-st)/(30*864e5)),u=cu(a.code)+'/calc/'+p;try{const r=await fetch(u+'.json');if(!r.ok)throw 0;const d=await r.json();return{n:d&&d.n||0,u}}catch(e){return null}}
+const srvInc=q=>fetch(q.u+'.json',{method:'PUT',body:JSON.stringify({n:q.n+1,dev:DEV})}).catch(()=>{});
+async function syncQ(){const q=await srvCount();if(!q)return;const l=quota();if(l){l.c.n=Math.max(l.c.n,q.n);localStorage.setItem('lf_calc',JSON.stringify(l.c));qhint()}}
 function quota(){const a=getAct();if(!a||!LIM[a.d])return null;const st=a.st||Date.now(),p=Math.floor((Date.now()-st)/(30*864e5));let c=null;try{c=JSON.parse(localStorage.getItem('lf_calc'))}catch(e){}if(!c||c.code!==a.code||c.p!==p)c={code:a.code,p,n:0};return{c,lim:LIM[a.d],next:st+(p+1)*30*864e5}}
 function qhint(){const q=quota();$('cl').textContent=q?'المتبقي هذا الشهر: '+(q.lim-q.c.n)+' من '+q.lim+' (يتجدد كل 30 يومًا)':'حسابات غير محدودة ✓'}
-function show(){const ok=status();document.body.classList.toggle('in',ok);vid(ok);$('lock').classList.toggle('hide',ok);$('app').classList.toggle('hide',!ok);if(ok){qhint();const a=getAct();$('sub').textContent=a.exp?'الاشتراك ساري حتى '+new Date(a.exp).toLocaleDateString('ar-DZ'):'اشتراك دائم ✓'}}
-async function verify(){const a=getAct();if(!a||!dbOk()||!navigator.onLine)return;try{const r=await getC(a.code);if(!r||r.revoked||!r.claim||r.claim.dev!==DEV){localStorage.removeItem('lf_act');show()}}catch(e){}}
+const WA=typeof WA_NUMBER!=='undefined'?String(WA_NUMBER).replace(/\D/g,''):'';
+function renewBox(){const a=getAct(),b=$('renew');if(!a||!a.exp){b.classList.add('hide');$('subinfo').textContent='اشتراكك دائم.';return}const d=Math.ceil((a.exp-Date.now())/864e5);$('subinfo').textContent='المتبقي من اشتراكك: '+d+' يوم.';if(d>7){b.classList.add('hide');return}
+ const up=a.d<=90?' وللتوفير، رقِّ إلى اشتراك أكبر.':'';b.innerHTML='⏳ ينتهي اشتراكك بعد <b>'+Math.max(d,0)+'</b> يوم.'+up+(WA?'<a class="btn" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('مرحبًا، أريد تجديد اشتراكي في LeanFuel')+'">💬 جدّد عبر واتساب</a>':'<p class="hint">تواصل مع المدرّب للتجديد.</p>');b.classList.remove('hide')}
+function show(){const ok=status();document.body.classList.toggle('in',ok);vid(ok);$('lock').classList.toggle('hide',ok);$('app').classList.toggle('hide',!ok);if(ok){qhint();renewBox();const a=getAct();$('sub').textContent=a.exp?'الاشتراك ساري حتى '+new Date(a.exp).toLocaleDateString('ar-DZ'):'اشتراك دائم ✓'}}
+async function verify(){const a=getAct();if(!a||!dbOk()||!navigator.onLine)return;try{const r=await getC(a.code);if(r===null||r.revoked||(r.claim&&r.claim.dev!==DEV)){localStorage.removeItem('lf_act');document.cookie='lf_act=;max-age=0;path=/';show();return}syncQ()}catch(e){}}
 $('code').oninput=e=>{let v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);e.target.value=v.match(/.{1,4}/g)?.join('-')||''};
 $('act').onclick=async()=>{const c=$('code').value.trim(),e=$('lerr'),b=$('act');
  if(!dbOk()){e.textContent='لم يتم ربط قاعدة البيانات بعد (راجع README).';return}
@@ -386,10 +392,9 @@ $('act').onclick=async()=>{const c=$('code').value.trim(),e=$('lerr'),b=$('act')
   if(!r||!r.claim||r.claim.dev!==DEV){e.textContent='هذا الكود مستعمل من قبل. كل كود يعمل مرة واحدة وعلى حساب واحد فقط.';b.disabled=false;return}
   const exp=r.dur?r.claim.t+r.dur*864e5:0;
   if(exp&&Date.now()>exp){e.textContent='انتهى اشتراك هذا الكود.';b.disabled=false;return}
-  localStorage.setItem('lf_act',JSON.stringify({code:c,exp,d:r.dur,st:r.claim.t}));e.textContent='';show()
+  pst('lf_act',JSON.stringify({code:c,exp,d:r.dur,st:r.claim.t}));e.textContent='';show()
  }catch(x){e.textContent='تعذّر الاتصال. تحقق من الإنترنت وأعد المحاولة.'}
  b.disabled=false};
-$('out').onclick=()=>{if(confirm('تسجيل الخروج؟ يبقى الكود مرتبطًا بهذا الجهاز ويمكنك إعادة إدخاله هنا فقط.')){localStorage.removeItem('lf_act');show()}};
 
 /* ===== قاعدة الأطعمة (لكل 100 غ – USDA تقريبي) =====
  r: P بروتين / C كربوهيدرات / F دهون / V خضار | s: b فطور, m رئيسية, s سناك | u: وحدة */
@@ -439,7 +444,7 @@ let S={sex:'m',goal:'cut',mc:4},T=null,PLAN=[],DAY=0,seed=1;
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function deck(r,s,R){const l=FD.filter(x=>x.r===r&&x.s.includes(s));for(let i=l.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return{l,i:0,n(){return this.l[this.i++%this.l.length]}}}
 const RL={P:'بروتين',C:'كربوهيدرات',F:'دهون',V:'ألياف'};
-const startDay=()=>{let t=+localStorage.getItem('lf_start');if(!t){t=Date.now();localStorage.setItem('lf_start',t)}return t};
+const startDay=()=>{let t=+localStorage.getItem('lf_start');if(!t){t=Date.now();pst('lf_start',t)}return t};
 const cycOff=()=>Math.floor((Date.now()-startDay())/864e5);
 const mainAmt=(x,g)=>x.r==='P'?x.p*g/100:x.r==='C'?x.c*g/100:x.r==='F'?x.f*g/100:g;
 const sumT=rows=>{const t={k:0,p:0,c:0,f:0};rows.forEach(([x,g])=>{t.k+=x.k*g/100;t.p+=x.p*g/100;t.c+=x.c*g/100;t.f+=x.f*g/100});return t};
@@ -493,7 +498,7 @@ function calc(auto){
   const age=+$('age').value,w=+$('wt').value,h=+$('ht').value,bf=$('bf').value?+$('bf').value:null,af=+$('act2').value,e=$('ferr');
   if(!(age>=18&&age<=75)||!(w>=40&&w<=250)||!(h>=140&&h<=230)||(bf!==null&&!(bf>=4&&bf<=60))){e.textContent='تحقق من القيم: العمر 18–75، الوزن 40–250 كغ، الطول 140–230 سم، الدهون 4–60%.';return}
   e.textContent='';
-  if(typeof auto!=='number'){const q=quota();if(q){if(q.c.n>=q.lim){e.textContent='استعملت حساباتك لهذا الشهر ('+q.lim+' من '+q.lim+'). يتجدد في '+new Date(q.next).toLocaleDateString('ar-DZ')+(q.lim===1?'. للمزيد رقِّ إلى اشتراك 3 أشهر (حسابان شهريًا) أو اشتراك سنة (غير محدود).':'. للمزيد رقِّ إلى اشتراك سنة (حسابات غير محدودة).');return}q.c.n++;localStorage.setItem('lf_calc',JSON.stringify(q.c));qhint()}}
+  if(typeof auto!=='number'){const q=quota();if(q){const cn=SRVQ?Math.max(SRVQ.n,q.c.n):q.c.n;if(cn>=q.lim){e.textContent='استعملت حساباتك لهذا الشهر ('+q.lim+' من '+q.lim+'). يتجدد في '+new Date(q.next).toLocaleDateString('ar-DZ')+(q.lim===1?'. للمزيد رقِّ إلى اشتراك 3 أشهر (حسابان شهريًا) أو اشتراك سنة (غير محدود).':'. للمزيد رقِّ إلى اشتراك سنة (حسابات غير محدودة).');return}q.c.n=cn+1;localStorage.setItem('lf_calc',JSON.stringify(q.c));if(SRVQ){SRVQ.n=cn;srvInc(SRVQ)}qhint()}}
   const lbm=bf!==null?w*(1-bf/100):null;
   const bmr=lbm!==null?370+21.6*lbm:10*w+6.25*h-5*age+(S.sex==='m'?5:-161);
   const tdee=bmr*af,adj={cut:-.15,keep:0,bulk:.10}[S.goal];
@@ -514,7 +519,7 @@ function calc(auto){
   DAY=0;makePlan();renderPlan();$('empty').classList.add('hide');if(typeof auto!=='number')o.scrollIntoView({behavior:'smooth'})
 }
 document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S[g.id==='sex'?'sex':g.id==='goal'?'goal':'mc']=b.dataset.v}));
-$('go').onclick=()=>calc();
+$('go').onclick=async()=>{SRVQ=await srvCount();calc();SRVQ=null};
 $('shuf').onclick=()=>{seed=Math.floor(Math.random()*1e5);makePlan();renderPlan()};
 $('dl').onclick=openReport;
 /* تثبيت التطبيق */
@@ -536,7 +541,9 @@ const hap=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 document.addEventListener('pointerdown',e=>{const t=e.target.closest('.btn,.seg button,.nav button,.days button,.it');if(!t)return;hap(8);if(t.classList.contains('it'))return;const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height),p=document.createElement('span');p.className='rp';p.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';t.appendChild(p);setTimeout(()=>p.remove(),700)});
 const cnt=(el,to,ms=1200,suf='')=>{const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 function burst(x,y){for(let i=0;i<20;i++){const s=document.createElement('i');s.className='bp';const a=Math.random()*6.28,d=70+Math.random()*100;s.style.cssText='left:'+x+'px;top:'+y+'px;--x:'+Math.cos(a)*d+'px;--y:'+Math.sin(a)*d+'px;background:'+(i%2?'#b8ffcf':'#39ff6e');document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
-let tkp=0;addEventListener('scroll',()=>{if(tkp)return;tkp=1;requestAnimationFrame(()=>{document.documentElement.style.setProperty('--py',scrollY);tkp=0})},{passive:true});
+const LITE=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);if(LITE)document.documentElement.classList.add('lite');
+document.addEventListener('visibilitychange',()=>{const v=document.body.classList.contains('in')?V2:V1;document.hidden?v.pause():v.play().catch(()=>{})});
+let tkp=0;addEventListener('scroll',()=>{if(tkp||LITE)return;tkp=1;requestAnimationFrame(()=>{document.documentElement.style.setProperty('--py',scrollY);tkp=0})},{passive:true});
 const gd=()=>{try{const d=JSON.parse(localStorage.getItem('lf_done'));return d&&d.sd===seed?d:{sd:seed,k:{}}}catch(e){return{sd:seed,k:{}}}};
 function updProg(){if(!PLAN.length)return null;const d=gd();let tot=0,eat=0;PLAN[DAY].forEach((ml,mi)=>ml.rows.forEach(([x,g],ri)=>{const k=x.k*g/100;tot+=k;if(d.k[DAY+'|'+mi+'|'+ri])eat+=k}));$('pgt').textContent=Math.round(eat)+' / '+Math.round(tot)+' سعرة';$('pgb').style.width=(tot?eat/tot*100:0)+'%';return{eat,tot}}
 $('plan').addEventListener('click',e=>{const sw=e.target.closest('.sw');if(sw){const[d,mi,ri]=sw.dataset.s.split('|').map(Number);openSwap(d,mi,ri);return}const it=e.target.closest('.it');if(!it)return;const d=gd(),k=it.dataset.k;if(d.k[k])delete d.k[k];else d.k[k]=1;it.classList.toggle('done',!!d.k[k]);localStorage.setItem('lf_done',JSON.stringify(d));const r=updProg();if(r&&r.tot&&r.eat>=r.tot*.98&&d.k[k]){const b=it.getBoundingClientRect();burst(b.left+b.width/2,b.top);hap([20,40,20])}});
@@ -583,7 +590,7 @@ async function report(nl){
  // footer
  c.fillStyle=GD;c.fillRect(48,1146,W-96,3);
  tx('نصائح: اشرب الماء بانتظام  ·  وزّن الطعام بعد الطبخ  ·  تمرّن بالأثقال 3–5 مرات أسبوعيًا  ·  نم 7–9 ساعات  ·  ثبّت وزنك ولا تنزل أكثر من 0.7% أسبوعيًا',W-48,1188,23,EM,FB);
- tx('للمعلومة العامة وليست بديلًا عن الاستشارة الطبية  ·  المصادر: Mifflin-St Jeor · ISSN 2017 · Morton 2018 · Helms 2014 · USDA',W-48,1222,18,MU,FB);
+ tx('للمعلومة العامة وليست بديلًا عن الاستشارة الطبية. استشر طبيبًا إن كنت مريضًا أو حاملًا.',W-48,1222,19,MU,FB);
  tx('LeanFuel',48,1196,40,EM,FH,'left');
  return cv}
 function pdfFromJpeg(by,w,h){const en=new TextEncoder(),parts=[],xr=[];let off=0;const push=d=>{const u=typeof d==='string'?en.encode(d):d;parts.push(u);off+=u.length};
@@ -631,7 +638,7 @@ $('shcopy').onclick=async()=>{try{await navigator.clipboard.writeText(shopText()
 try{const p=JSON.parse(localStorage.getItem('lf_p'));if(p){S.sex=p.sex;S.goal=p.goal;S.mc=p.mc;$('age').value=p.age;$('wt').value=p.w;$('ht').value=p.h;$('bf').value=p.bf;$('act2').value=p.af;
  [['sex',p.sex],['goal',p.goal],['mc',p.mc]].forEach(([id,v])=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==v)))}}catch(e){}
 try{const p=JSON.parse(localStorage.getItem('lf_p'));if(p&&p.sd&&status()&&$('age').value)calc(p.sd)}catch(e){}
-show();verify();
+show();verify();if(WA){$('wal').innerHTML='<a class="btn o s" style="text-decoration:none;display:inline-block;margin-bottom:10px" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('مرحبًا، أريد الحصول على كود اشتراك LeanFuel')+'">💬 احصل على كودك عبر واتساب</a>';$('wal').classList.remove('hide')}
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 
 </script>

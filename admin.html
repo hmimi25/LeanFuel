@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>لوحة تحكم LeanFuel</title>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;600;800&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{--g:#39ff6e;--c:#b8ffcf;--mu:#8fb09b;--ln:rgba(57,255,110,.2)}*{box-sizing:border-box;margin:0}
+body{font-family:Changa,Tahoma,sans-serif;background:radial-gradient(800px 500px at 80% -10%,#0b3a1d,transparent 60%),#020604;color:#f2fff6;min-height:100vh;padding:16px 14px 60px;font-size:16px}
+.w{max-width:760px;margin:auto}h1,h2,.n{font-family:Lalezar,Changa,sans-serif;font-weight:400}h1{font-size:1.9rem;color:var(--g)}h2{font-size:1.25rem;margin:0 0 12px;color:var(--c)}
+.card{background:rgba(4,14,9,.8);border:1px solid var(--ln);border-radius:22px;padding:16px;margin:14px 0}
+input,select,button,textarea{font:inherit;color:#f2fff6;background:rgba(0,0,0,.4);border:1px solid var(--ln);border-radius:14px;padding:11px 12px;width:100%;outline:none}
+input:focus,select:focus{border-color:var(--g)}button{cursor:pointer;background:linear-gradient(135deg,#b8ffcf,#39ff6e 55%,#00b84a);color:#02130a;font-weight:800;border:0}button.o{background:rgba(255,255,255,.06);color:var(--g);border:1px solid var(--ln)}button.s{width:auto;padding:6px 11px;font-size:.8rem;border-radius:11px}
+.g{display:grid;gap:10px}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(2,1fr)}@media(min-width:560px){.g4{grid-template-columns:repeat(4,1fr)}}
+.st{background:rgba(255,255,255,.05);border-radius:16px;padding:12px;text-align:center}.st b{display:block;font-size:1.5rem;color:var(--g)}.st span{font-size:.78rem;color:var(--mu)}
+table{width:100%;border-collapse:collapse;font-size:.82rem}td,th{padding:7px 5px;text-align:center;border-bottom:1px solid rgba(255,255,255,.07)}th{color:var(--mu);font-weight:600}.sc{overflow-x:auto}
+.tag{padding:2px 9px;border-radius:10px;font-size:.72rem}.active{background:rgba(57,255,110,.18);color:var(--g)}.unused{background:rgba(255,255,255,.1)}.expired{background:rgba(255,160,60,.2);color:#ffb35c}.revoked{background:rgba(255,80,80,.2);color:#ff8a8a}
+.err{color:#ff9d8a;font-size:.85rem;min-height:1.1em;margin-top:8px}.hint{font-size:.78rem;color:var(--mu);margin-top:6px}.hide{display:none!important}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.x{flex:0 0 40px}
+textarea{height:130px;direction:ltr;font-family:monospace;font-size:.82rem}
+</style></head><body><div class="w">
+<div id="lg" class="card" style="margin-top:12vh"><h1>🔐 لوحة التحكم</h1><p class="hint" style="margin-bottom:12px">أدخل كود الإدارة الخاص بك.</p><input id="pw" type="password" placeholder="كود الإدارة" autocomplete="current-password"><div class="err" id="le"></div><button id="go" style="margin-top:8px">دخول</button></div>
+<div id="ap" class="hide">
+<div class="row" style="margin-top:6px"><h1 style="flex:1">لوحة LeanFuel</h1><button class="o s" id="rf">↻ تحديث</button></div>
+<div class="card"><div class="row"><h2 style="flex:1;margin:0">الأرباح</h2><select id="per" style="flex:0 0 140px"><option value="all">كل الفترات</option><option value="m0">هذا الشهر</option><option value="m1">الشهر الماضي</option></select></div>
+<div class="sc" style="margin-top:10px"><table id="tb"></table></div>
+<div class="g g4" style="margin-top:12px" id="sm"></div></div>
+<div class="card"><h2>الأسعار والمصاريف (دج)</h2><div class="g g2" id="pr"></div><label class="hint">مصاريف تُخصم قبل التقسيم</label><input id="ex" type="number" placeholder="0"><h2 style="margin-top:16px">تقسيم الأرباح حسب النسبة</h2><div id="pt"></div><button class="o s" id="ap2" style="margin-top:8px">+ شريك</button><div class="hint" id="pc"></div><button id="sv" style="margin-top:12px">💾 حفظ الإعدادات</button><div id="sh" class="g" style="margin-top:12px"></div></div>
+<div class="card"><h2>توليد أكواد جديدة</h2><div class="g g2"><select id="gp"><option value="30">شهر</option><option value="90">3 أشهر</option><option value="365">سنة</option><option value="0">دائم</option></select><input id="gn" type="number" value="10" min="1" max="300"></div><button id="gg" style="margin-top:10px">توليد وحفظ في القاعدة</button><textarea id="go2" readonly class="hide" style="margin-top:10px"></textarea><button class="o hide" id="gc" style="margin-top:8px">📋 نسخ</button></div>
+<div class="card"><h2>الأكواد</h2><div class="g g2"><select id="fs"><option value="">كل الحالات</option><option value="unused">غير مستعمل</option><option value="active">فعّال</option><option value="expired">منتهي</option><option value="revoked">ملغى</option></select><select id="fp"><option value="">كل الأنواع</option><option value="30">شهر</option><option value="90">3 أشهر</option><option value="365">سنة</option><option value="0">دائم</option></select></div><input id="fq" placeholder="بحث بالكود" style="margin-top:10px"><div class="sc" style="margin-top:10px"><table id="ct"></table></div><div class="hint" id="cm"></div></div>
+</div></div>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),KEY=typeof API_KEY!=='undefined'?API_KEY:'',DB=String(DB_URL).replace(/\/$/,''),EM=typeof ADMIN_EMAIL!=='undefined'?ADMIN_EMAIL:'admin@leanfuel.app';
+const PL={30:'شهر',90:'3 أشهر',365:'سنة',0:'دائم'},DUR=[30,90,365,0],AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',fm=n=>Math.round(n).toLocaleString('en-US')+' دج',fd=t=>new Date(t).toLocaleDateString('ar-DZ');
+let TK='',RT='',EXP=0,CODES={},CFG={prices:{30:0,90:0,365:0,0:0},partners:[{n:'أنا',p:100}],exp:0};
+async function auth(url,body,ct){const r=await fetch(url+KEY,{method:'POST',headers:{'Content-Type':ct},body});const d=await r.json();if(!r.ok)throw new Error(d.error&&d.error.message||'ERR');return d}
+async function login(pw){const d=await auth('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=',JSON.stringify({email:EM,password:pw,returnSecureToken:true}),'application/json');TK=d.idToken;RT=d.refreshToken;EXP=Date.now()+(+d.expiresIn-90)*1e3}
+async function tok(){if(Date.now()<EXP)return TK;const d=await auth('https://securetoken.googleapis.com/v1/token?key=','grant_type=refresh_token&refresh_token='+RT,'application/x-www-form-urlencoded');TK=d.id_token;RT=d.refresh_token;EXP=Date.now()+(+d.expires_in-90)*1e3;return TK}
+async function api(m,p,b){const t=await tok(),r=await fetch(DB+p+'.json?auth='+t,{method:m,body:b===undefined?undefined:JSON.stringify(b)});if(!r.ok)throw new Error('DB '+r.status);return r.json()}
+const stt=o=>o.revoked?'revoked':!o.claim?'unused':(o.dur&&Date.now()>o.claim.t+o.dur*864e5)?'expired':'active';
+const ST={unused:'غير مستعمل',active:'فعّال',expired:'منتهي',revoked:'ملغى'};
+function range(){const v=$('per').value,n=new Date();if(v==='all')return[0,1e15];const m=v==='m0'?0:1,a=new Date(n.getFullYear(),n.getMonth()-m,1),b=new Date(n.getFullYear(),n.getMonth()-m+1,1);return[+a,+b]}
+function calc(){const[a,b]=range();const rows=DUR.map(d=>{const l=Object.values(CODES).filter(o=>o.dur===d),sold=l.filter(o=>o.claim&&!o.revoked&&o.claim.t>=a&&o.claim.t<b).length;return{d,tot:l.length,un:l.filter(o=>stt(o)==='unused').length,sold,ac:l.filter(o=>stt(o)==='active').length,rev:sold*(+CFG.prices[d]||0)}});return rows}
+function render(){const rows=calc(),rev=rows.reduce((s,r)=>s+r.rev,0),net=rev-(+CFG.exp||0);
+ $('tb').innerHTML='<tr><th>النوع</th><th>الكل</th><th>متاح</th><th>مباع</th><th>فعّال</th><th>الإيراد</th></tr>'+rows.map(r=>`<tr><td>${PL[r.d]}</td><td>${r.tot}</td><td>${r.un}</td><td>${r.sold}</td><td>${r.ac}</td><td>${fm(r.rev)}</td></tr>`).join('');
+ const sold=rows.reduce((s,r)=>s+r.sold,0);$('sm').innerHTML=[['الإيراد',fm(rev)],['الصافي',fm(net)],['اشتراكات مباعة',sold],['أكواد متاحة',rows.reduce((s,r)=>s+r.un,0)]].map(x=>`<div class="st"><b class="n">${x[1]}</b><span>${x[0]}</span></div>`).join('');
+ $('pr').innerHTML=DUR.map(d=>`<div><label class="hint">سعر ${PL[d]}</label><input type="number" data-p="${d}" value="${CFG.prices[d]||''}" placeholder="0"></div>`).join('');$('ex').value=CFG.exp||'';
+ $('pt').innerHTML=CFG.partners.map((p,i)=>`<div class="row" style="margin-bottom:8px"><input data-n="${i}" value="${p.n}" placeholder="الاسم"><input data-q="${i}" type="number" value="${p.p}" placeholder="%" style="flex:0 0 80px"><button class="o x" data-d="${i}">✕</button></div>`).join('');
+ const tp=CFG.partners.reduce((s,p)=>s+(+p.p||0),0);$('pc').textContent='مجموع النسب: '+tp+'%'+(tp!==100?' ⚠ يجب أن يساوي 100%':' ✓');
+ $('sh').innerHTML=CFG.partners.map(p=>`<div class="st" style="display:flex;justify-content:space-between;align-items:center"><span>${p.n} (${p.p}%)</span><b class="n" style="font-size:1.2rem">${fm(Math.max(net,0)*(+p.p||0)/100)}</b></div>`).join('');
+ const fs=$('fs').value,fp=$('fp').value,q=$('fq').value.trim().toUpperCase();let l=Object.entries(CODES).filter(([c,o])=>(!fs||stt(o)===fs)&&(fp===''||o.dur===+fp)&&(!q||c.includes(q))).sort((a,b)=>((b[1].claim||{}).t||0)-((a[1].claim||{}).t||0));const n=l.length;l=l.slice(0,150);
+ $('ct').innerHTML='<tr><th>الكود</th><th>النوع</th><th>الحالة</th><th>التفعيل</th><th></th></tr>'+l.map(([c,o])=>{const s=stt(o);return`<tr><td dir="ltr">${c}</td><td>${PL[o.dur]}</td><td><span class="tag ${s}">${ST[s]}</span></td><td>${o.claim?fd(o.claim.t):'–'}</td><td><button class="o s" data-a="${o.revoked?'un':'rv'}" data-c="${c}">${o.revoked?'تفعيل':'إلغاء'}</button>${o.claim?` <button class="o s" data-a="fr" data-c="${c}">تحرير</button>`:''}</td></tr>`}).join('');$('cm').textContent='عرض '+l.length+' من '+n+' (التحرير = إزالة ارتباط الكود بجهازه ليُستعمل من جديد)'}
+async function load(){CODES=await api('GET','/codes')||{};const c=await api('GET','/cfg');if(c){CFG.prices=Object.assign({},CFG.prices,c.prices||{});CFG.partners=c.partners&&c.partners.length?c.partners:CFG.partners;CFG.exp=c.exp||0}render()}
+$('go').onclick=async()=>{const e=$('le');e.textContent='';if(!KEY||KEY.startsWith('PUT'))return e.textContent='ضع مفتاح API_KEY في config.js أولًا.';try{$('go').disabled=true;await login($('pw').value);$('lg').classList.add('hide');$('ap').classList.remove('hide');await load()}catch(x){e.textContent='كود الإدارة غير صحيح أو الإعداد ناقص ('+x.message+').'}$('go').disabled=false};
+$('pw').onkeydown=e=>e.key==='Enter'&&$('go').click();
+$('rf').onclick=()=>load().catch(()=>alert('تعذّر التحديث'));
+['per','fs','fp'].forEach(i=>$(i).onchange=render);$('fq').oninput=render;
+$('pr').oninput=e=>{if(e.target.dataset.p!==undefined){CFG.prices[e.target.dataset.p]=+e.target.value;render2()}};$('ex').oninput=e=>{CFG.exp=+e.target.value;render2()};
+$('pt').oninput=e=>{const t=e.target;if(t.dataset.n!==undefined)CFG.partners[t.dataset.n].n=t.value;if(t.dataset.q!==undefined)CFG.partners[t.dataset.q].p=+t.value;render2()};
+$('pt').onclick=e=>{const d=e.target.dataset.d;if(d!==undefined){CFG.partners.splice(d,1);render()}};
+$('ap2').onclick=()=>{CFG.partners.push({n:'',p:0});render()};
+function render2(){const a=document.activeElement,id=a&&(a.dataset.p!==undefined?'p'+a.dataset.p:a.dataset.n!==undefined?'n'+a.dataset.n:a.dataset.q!==undefined?'q'+a.dataset.q:a.id==='ex'?'ex':''),pos=a&&a.selectionStart;render();if(id){const t=id==='ex'?$('ex'):document.querySelector(id[0]==='p'?`[data-p="${id.slice(1)}"]`:id[0]==='n'?`[data-n="${id.slice(1)}"]`:`[data-q="${id.slice(1)}"]`);if(t){t.focus();try{t.setSelectionRange(pos,pos)}catch(e){}}}}
+$('sv').onclick=async()=>{try{await api('PUT','/cfg',CFG);$('sv').textContent='✓ تم الحفظ'}catch(e){$('sv').textContent='تعذّر الحفظ'}setTimeout(()=>$('sv').textContent='💾 حفظ الإعدادات',1800)};
+$('gg').onclick=async()=>{const d=+$('gp').value,n=Math.min(300,Math.max(1,+$('gn').value||1)),o={},l=[];while(l.length<n){const a=crypto.getRandomValues(new Uint8Array(12));let c='';a.forEach((x,i)=>{c+=AL[x%32];if(i%4===3&&i<11)c+='-'});if(CODES[c]||o[c])continue;o[c]={dur:d};l.push(c)}
+ try{await api('PATCH','/codes',o);Object.assign(CODES,o);$('go2').value=l.join('\n');$('go2').classList.remove('hide');$('gc').classList.remove('hide');render()}catch(e){alert('تعذّر الحفظ: تأكد من تحديث القواعد.')}};
+$('gc').onclick=async()=>{try{await navigator.clipboard.writeText($('go2').value);$('gc').textContent='✓ تم النسخ'}catch(e){$('go2').select()}setTimeout(()=>$('gc').textContent='📋 نسخ',1500)};
+$('ct').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c,a=b.dataset.a;try{if(a==='rv'){await api('PUT','/codes/'+c+'/revoked',true);CODES[c].revoked=true}else if(a==='un'){await api('DELETE','/codes/'+c+'/revoked');delete CODES[c].revoked}else if(a==='fr'){if(!confirm('تحرير الكود ليُستعمل من جديد؟'))return;await api('DELETE','/codes/'+c+'/claim');delete CODES[c].claim}render()}catch(x){alert('تعذّر التنفيذ')}};
+</script></body></html>
