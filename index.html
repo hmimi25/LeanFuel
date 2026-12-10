@@ -245,6 +245,17 @@ html,body{overflow-x:hidden;max-width:100%}
 .pd .meal{content-visibility:auto;contain-intrinsic-size:auto 280px}
 img{decoding:async}
 .renew{margin:10px 0;padding:14px 16px;border-color:rgba(57,255,110,.5)}.renew b{color:var(--gold)}.renew .btn{margin-top:10px;font-size:1rem;padding:12px}
+.wtank{position:relative;width:160px;height:160px;border-radius:50%;overflow:hidden;border:3px solid var(--gold);margin:6px auto 8px;background:rgba(0,0,0,.45);box-shadow:0 0 30px rgba(57,255,110,.2)}
+.wv{position:absolute;inset:0;background:linear-gradient(180deg,#5affd0,#00b894);transition:transform 1s cubic-bezier(.2,.8,.2,1);transform:translateY(100%)}
+.wv:before,.wv:after{content:"";position:absolute;top:-16px;left:-50%;width:200%;height:30px;border-radius:42%;background:rgba(255,255,255,.28);animation:wave 4s linear infinite}
+.wv:after{animation-duration:6s;opacity:.6;top:-12px}
+@keyframes wave{to{transform:translateX(25%)}}
+.wcn{position:absolute;inset:0;display:grid;place-items:center;font-family:Lalezar,sans-serif;font-size:1.7rem;z-index:2;text-shadow:0 2px 10px #000}
+.lite .wv:before,.lite .wv:after{animation:none}
+.sw2{display:flex;align-items:center;gap:12px;padding:8px 0;cursor:pointer}.sw2 input{width:22px;height:22px;accent-color:#39ff6e;flex:0 0 22px}
+.rt{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0 12px}.rt input{text-align:center;padding:10px}
+.wl{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;border-bottom:1px solid var(--ln);font-size:.92rem}.wl button{background:none;border:0;color:var(--mu);font-size:1.1rem;cursor:pointer}
+.nav button{font-size:.72rem}
 </style>
 </head>
 <body>
@@ -318,6 +329,7 @@ img{decoding:async}
    <div class="stats"><div><b id="rb">–</b>الأيض الأساسي</div><div><b id="rt">–</b>الاحتياج الكلي</div><div><b id="rw">–</b>الماء يوميًا</div></div>
    <div class="hint" id="rn"></div>
    <button class="btn" id="tomeals" style="margin-top:14px">🍽 اعرض وجباتي</button>
+   <button class="btn o" id="shareb" style="margin-top:10px">📤 شارك نتيجتك</button>
   </section>
  </div>
 </section>
@@ -336,16 +348,34 @@ img{decoding:async}
  </div>
 </section>
 
+<section class="pg" id="pgp">
+ <div class="gl card"><h2>⚖️ وزني وتقدّمي</h2>
+  <div class="row"><div><label>وزنك اليوم (كغ)</label><input id="wtin" type="number" inputmode="decimal" placeholder="75.5"></div><div style="display:flex;align-items:flex-end"><button class="btn" id="wadd">سجّل</button></div></div>
+  <div class="lg" id="wsum"></div><div id="wch" style="margin-top:12px"></div>
+  <div class="hint" id="wtr" style="font-size:.9rem;line-height:1.8;margin-top:10px"></div><button class="btn o hide" id="wapply" style="margin-top:8px"></button>
+  <div id="wlist" style="margin-top:10px"></div></div>
+ <div class="gl card"><h2>💧 الماء اليوم</h2>
+  <div class="wtank" id="wtank"><div class="wv" id="wvl"></div><div class="wcn" id="wcn" dir="ltr">0</div></div>
+  <div class="hint" style="text-align:center" id="wlt"></div>
+  <div class="acts"><button class="btn o" id="wm">− كوب</button><button class="btn" id="wp">+ كوب (250 مل)</button></div></div>
+ <div class="gl card"><h2>🔔 التذكيرات</h2>
+  <label class="sw2"><input type="checkbox" id="ron"><span>تذكير بمواعيد الوجبات</span></label>
+  <div id="rtimes" class="rt"></div>
+  <label class="sw2"><input type="checkbox" id="rwt"><span>تذكير بشرب الماء كل ساعتين</span></label>
+  <p class="hint">تعمل التنبيهات أثناء فتح التطبيق أو بقائه في الخلفية. لتذكير مضمون 100% استعمل منبّه هاتفك أيضًا.</p></div>
+</section>
+
 <section class="pg" id="pg3">
  <div class="gl card"><h2>حسابي</h2>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn o s" id="inst">📲 تثبيت التطبيق</button></div>
-  <p class="hint" id="subinfo"></p><p class="hint">كودك محفوظ على هذا الجهاز، ويبقى مفعّلًا حتى انتهاء اشتراكك.</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn o s" id="inst">📲 تثبيت التطبيق</button><button class="btn o s" id="out">تسجيل الخروج</button></div>
+  <p class="hint" id="subinfo"></p><p class="hint">كودك محفوظ على هذا الجهاز ويبقى مفعّلًا. عند تسجيل الخروج يبقى الكود مرتبطًا بجهازك ويمكنك الدخول به من جديد.</p></div>
  <div class="gl card"><p class="hint">للمعلومة العامة فقط وليست بديلًا عن الاستشارة الطبية. استشر طبيبًا إن كنت مريضًا أو حاملًا أو تحت 18 سنة.</p></div>
 </section>
 
 <nav class="nav">
  <button class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الحاسبة</button>
  <button><svg viewBox="0 0 24 24"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7 0 2 1 3 3.5 3"/></svg>وجباتي</button>
+ <button><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-10M15 5h5v5"/></svg>تقدّمي</button>
  <button><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>حسابي</button>
 </nav>
 </main>
@@ -392,7 +422,7 @@ $('act').onclick=async()=>{const c=$('code').value.trim(),e=$('lerr'),b=$('act')
   if(!r||!r.claim||r.claim.dev!==DEV){e.textContent='هذا الكود مستعمل من قبل. كل كود يعمل مرة واحدة وعلى حساب واحد فقط.';b.disabled=false;return}
   const exp=r.dur?r.claim.t+r.dur*864e5:0;
   if(exp&&Date.now()>exp){e.textContent='انتهى اشتراك هذا الكود.';b.disabled=false;return}
-  pst('lf_act',JSON.stringify({code:c,exp,d:r.dur,st:r.claim.t}));e.textContent='';show()
+  pst('lf_act',JSON.stringify({code:c,exp,d:r.dur,st:r.claim.t}));{const d=gdr();delete d.code;localStorage.setItem(DR,JSON.stringify(d))}e.textContent='';show()
  }catch(x){e.textContent='تعذّر الاتصال. تحقق من الإنترنت وأعد المحاولة.'}
  b.disabled=false};
 
@@ -502,7 +532,7 @@ function calc(auto){
   const lbm=bf!==null?w*(1-bf/100):null;
   const bmr=lbm!==null?370+21.6*lbm:10*w+6.25*h-5*age+(S.sex==='m'?5:-161);
   const tdee=bmr*af,adj={cut:-.15,keep:0,bulk:.10}[S.goal];
-  let kcal=Math.round(Math.max(tdee*(1+adj),bmr)/10)*10;
+  let kcal=Math.round(Math.max(tdee*(1+adj),bmr)/10)*10;kcal=Math.round(Math.max(bmr,kcal+(+localStorage.getItem('lf_adj')||0))/10)*10;
   let pk=lbm!==null?lbm*{cut:2.6,keep:2.2,bulk:2.3}[S.goal]:w*{cut:2.2,keep:1.8,bulk:2}[S.goal];
   pk=Math.min(pk,w*2.4,kcal*.4/4);
   let f=Math.max(kcal*.27/9,w*.7),c=(kcal-pk*4-f*9)/4;
@@ -518,7 +548,7 @@ function calc(auto){
   localStorage.setItem('lf_p',JSON.stringify({sex:S.sex,goal:S.goal,mc:S.mc,age,w,h,bf:$('bf').value,af:$('act2').value,sd:seed}));
   DAY=0;makePlan();renderPlan();$('empty').classList.add('hide');if(typeof auto!=='number')o.scrollIntoView({behavior:'smooth'})
 }
-document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S[g.id==='sex'?'sex':g.id==='goal'?'goal':'mc']=b.dataset.v}));
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S[g.id==='sex'?'sex':g.id==='goal'?'goal':'mc']=b.dataset.v;localStorage.setItem('lf_seg',JSON.stringify(S))}));
 $('go').onclick=async()=>{SRVQ=await srvCount();calc();SRVQ=null};
 $('shuf').onclick=()=>{seed=Math.floor(Math.random()*1e5);makePlan();renderPlan()};
 $('dl').onclick=openReport;
@@ -634,10 +664,74 @@ const shopText=()=>'🛒 قائمة مشتريات الأسبوع – LeanFuel\n
 $('shsend').onclick=async()=>{const t=shopText();try{if(navigator.share){await navigator.share({title:'قائمة المشتريات',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
 $('shcopy').onclick=async()=>{try{await navigator.clipboard.writeText(shopText());$('shcopy').textContent='✓ تم النسخ'}catch(e){prompt('انسخ القائمة:',shopText())}setTimeout(()=>$('shcopy').textContent='📋 نسخ',1800)};
 
+/* ===== الدفعة 3: حفظ تلقائي، تقدّم الوزن، الماء، التذكيرات، بطاقة المشاركة ===== */
+const DR='lf_draft',gdr=()=>{try{return JSON.parse(localStorage.getItem(DR))||{}}catch(e){return{}}};
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(!t.id||!/^(age|wt|ht|bf|act2|code|wtin)$/.test(t.id))return;const d=gdr();d[t.id]=t.value;localStorage.setItem(DR,JSON.stringify(d))}));
+$('out').onclick=()=>{if(!confirm('تسجيل الخروج؟ يبقى كودك مرتبطًا بجهازك ويمكنك الدخول به من جديد.'))return;const a=getAct();if(a){pst('lf_lastcode',a.code);$('code').value=a.code}localStorage.removeItem('lf_act');document.cookie='lf_act=;max-age=0;path=/';show();scrollTo(0,0)};
+const gw=()=>{try{return JSON.parse(localStorage.getItem('lf_w'))||[]}catch(e){return[]}};
+const dayK=t=>new Date(t).toISOString().slice(0,10);
+function wChart(l){if(l.length<2){$('wch').innerHTML='<div class="hint" style="text-align:center">سجّل وزنك مرتين على الأقل لتظهر المنحنى.</div>';return}
+ l=l.slice(-30);const W=340,H=170,p=22,ws=l.map(x=>x.w),mn=Math.min(...ws)-.5,mx=Math.max(...ws)+.5,X=i=>p+i*(W-2*p)/(l.length-1),Y=v=>H-p-(v-mn)/(mx-mn)*(H-2*p);
+ const pts=l.map((x,i)=>X(i).toFixed(1)+','+Y(x.w).toFixed(1)).join(' ');
+ $('wch').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%"><defs><linearGradient id="wg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#39ff6e" stop-opacity=".35"/><stop offset="1" stop-color="#39ff6e" stop-opacity="0"/></linearGradient></defs><polygon points="${X(0)},${H-p} ${pts} ${X(l.length-1)},${H-p}" fill="url(#wg)"/><polyline points="${pts}" fill="none" stroke="#39ff6e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${l.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.w)}" r="4" fill="#02130a" stroke="#b8ffcf" stroke-width="2"/>`).join('')}<text x="${p}" y="14" fill="#8fb09b" font-size="11">${mx.toFixed(1)}</text><text x="${p}" y="${H-6}" fill="#8fb09b" font-size="11">${mn.toFixed(1)}</text></svg>`}
+function wRenderLog(){const l=gw();wChart(l);
+ const f=l[0],c=l[l.length-1],d=f?c.w-f.w:0;$('wsum').innerHTML=f?`<div><b>${f.w}</b>البداية</div><div><b>${c.w}</b>الحالي</div><div><b style="color:${d<=0?'#39ff6e':'#ffb35c'}">${d>0?'+':''}${d.toFixed(1)}</b>التغيّر (كغ)</div>`:'';
+ $('wlist').innerHTML=l.slice(-8).reverse().map(x=>`<div class="wl"><span>${new Date(x.t).toLocaleDateString('ar-DZ')}</span><b>${x.w} كغ</b><button data-t="${x.t}" aria-label="حذف">✕</button></div>`).join('');
+ const g=S.goal,rec=l.filter(x=>x.t>=c?.t-28*864e5);let msg='',ap=0;
+ if(l.length<2)msg='سجّل وزنك كل أسبوع لأعدّل هدفك تلقائيًا إن توقف تقدّمك.';
+ else{const a=rec[0],days=(c.t-a.t)/864e5;if(days<10)msg='سجّل وزنك بعد '+Math.ceil(10-days)+' أيام أخرى لأحلّل تقدّمك.';else{const r=(c.w-a.w)/a.w*100/(days/7);msg='معدّل تغيّرك ≈ '+(r>0?'+':'')+r.toFixed(2)+'% أسبوعيًا. ';
+  if(g==='cut'){if(r>-.25){ap=-150;msg+='تقدّمك بطيء: أقترح خفض 150 سعرة.'}else if(r<-1){ap=150;msg+='النزول سريع جدًا وقد يضرّ عضلاتك: أقترح رفع 150 سعرة.'}else msg+='تقدّم ممتاز، استمر ✅'}
+  else if(g==='bulk'){if(r<.1){ap=150;msg+='لا زيادة تُذكر: أقترح رفع 150 سعرة.'}else if(r>.7){ap=-150;msg+='زيادة سريعة تعني دهونًا أكثر: أقترح خفض 150 سعرة.'}else msg+='زيادة نظيفة ✅'}
+  else{if(Math.abs(r)>.4){ap=r>0?-150:150;msg+='وزنك يتحرك: أقترح '+(r>0?'خفض':'رفع')+' 150 سعرة.'}else msg+='وزنك ثابت ✅'}}}
+ const cur=+localStorage.getItem('lf_adj')||0;if(cur)msg+=' (تعديل مطبَّق حاليًا: '+(cur>0?'+':'')+cur+' سعرة)';
+ $('wtr').textContent=msg;const b=$('wapply');b.classList.toggle('hide',!ap);b.dataset.a=ap;b.textContent='طبّق '+(ap>0?'+':'')+ap+' سعرة على هدفي'}
+$('wadd').onclick=()=>{const v=+$('wtin').value;if(!(v>=30&&v<=300)){$('wtr').textContent='أدخل وزنًا صحيحًا بين 30 و300 كغ.';return}const l=gw().filter(x=>dayK(x.t)!==dayK(Date.now()));l.push({t:Date.now(),w:v});l.sort((a,b)=>a.t-b.t);localStorage.setItem('lf_w',JSON.stringify(l));$('wtin').value='';const d=gdr();delete d.wtin;localStorage.setItem(DR,JSON.stringify(d));wRenderLog();hap(15)};
+$('wlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;localStorage.setItem('lf_w',JSON.stringify(gw().filter(x=>x.t!==+b.dataset.t)));wRenderLog()};
+$('wapply').onclick=()=>{const a=+$('wapply').dataset.a,cur=(+localStorage.getItem('lf_adj')||0)+a;localStorage.setItem('lf_adj',cur);wRenderLog();recalcSaved();$('wtr').textContent='تم تعديل هدفك. عُد إلى الحاسبة لترى السعرات الجديدة.'};
+function recalcSaved(){try{const p=JSON.parse(localStorage.getItem('lf_p'));if(!p||!p.sd)return;const ids=['age','wt','ht','bf','act2'],old=ids.map(i=>$(i).value),oS=Object.assign({},S);$('age').value=p.age;$('wt').value=p.w;$('ht').value=p.h;$('bf').value=p.bf;$('act2').value=p.af;S.sex=p.sex;S.goal=p.goal;S.mc=p.mc;calc(p.sd);ids.forEach((i,k)=>$(i).value=old[k]);Object.assign(S,oS)}catch(e){}}
+/* الماء */
+const wGoal=()=>{const w=LAST?LAST.w:(+$('wt').value||70),af=LAST?LAST.af:+$('act2').value;return Math.max(6,Math.round((w*.035+(af>=1.55?.5:0))/.25))};
+const gW=()=>{const t=dayK(Date.now());try{const d=JSON.parse(localStorage.getItem('lf_water'));if(d&&d.d===t)return d}catch(e){}return{d:t,n:0}};
+function wRender(){const g=wGoal(),d=gW(),p=Math.min(1,d.n/g);$('wvl').style.transform='translateY('+(100-p*100)+'%)';$('wcn').textContent=d.n+' / '+g;$('wlt').textContent=(d.n*.25)+' ل من '+(g*.25)+' ل (كوب = 250 مل)'}
+const wSet=n=>{const d=gW(),old=d.n;d.n=Math.max(0,n);localStorage.setItem('lf_water',JSON.stringify(d));wRender();hap(15);if(old<wGoal()&&d.n>=wGoal()){const r=$('wtank').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}};
+$('wp').onclick=()=>wSet(gW().n+1);$('wm').onclick=()=>wSet(gW().n-1);
+/* التذكيرات */
+const RD=['08:00','13:00','16:30','20:00'],gR=()=>{try{return JSON.parse(localStorage.getItem('lf_rem'))||{}}catch(e){return{}}},sR=r=>localStorage.setItem('lf_rem',JSON.stringify(r));
+function rRender(){const r=gR();$('ron').checked=!!r.on;$('rwt').checked=!!r.water;$('rtimes').innerHTML=(r.t||RD).map((v,i)=>`<input type="time" data-i="${i}" value="${v}">`).join('')}
+async function rPerm(){if(!('Notification' in window)){alert('متصفحك لا يدعم التنبيهات.');return false}if(Notification.permission==='default')await Notification.requestPermission();if(Notification.permission!=='granted'){alert('فعّل إذن الإشعارات للتطبيق من إعدادات الهاتف.');return false}return true}
+['ron','rwt'].forEach(id=>$(id).onchange=async()=>{const r=gR();if($(id).checked&&!(await rPerm())){$(id).checked=false;return}r[id==='ron'?'on':'water']=$(id).checked;sR(r)});
+$('rtimes').oninput=e=>{const r=gR();r.t=r.t||RD.slice();r.t[+e.target.dataset.i]=e.target.value;sR(r)};
+const am=(t,m)=>{const[h,n]=t.split(':').map(Number),x=h*60+n+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+function notify(t,b){navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(g=>g?g.showNotification(t,{body:b,icon:'icon-192.png',badge:'icon-192.png',tag:t}):new Notification(t,{body:b})).catch(()=>{})}
+function remCheck(){const r=gR();if(!(r.on||r.water)||!('Notification' in window)||Notification.permission!=='granted')return;const n=new Date(),hm=n.toTimeString().slice(0,5),day=dayK(n.getTime());r.f=r.f||{};
+ const fire=(k,t,b)=>{if(r.f[k]===day)return;r.f[k]=day;sR(r);notify(t,b)};
+ if(r.on)(r.t||RD).forEach((t,i)=>{if(hm>=t&&hm<=am(t,10)&&t<=am(t,10))fire('m'+i,'🍽 وقت وجبتك','حان موعد وجبتك. افتح LeanFuel لترى ما تأكله.')});
+ if(r.water&&n.getHours()>=9&&n.getHours()<=21&&n.getHours()%2===1&&n.getMinutes()<10)fire('w'+n.getHours(),'💧 اشرب الماء','كوب ماء الآن يقرّبك من هدفك اليومي.')}
+setInterval(remCheck,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)remCheck()});
+/* بطاقة المشاركة */
+async function shareCard(nl){try{await Promise.all([document.fonts.load('30px Lalezar'),document.fonts.load('600 30px Changa')])}catch(e){}
+ const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.direction='rtl';const FH='Lalezar,Changa,Tahoma,sans-serif',FB='Changa,Tahoma,sans-serif';
+ const tx=(t,x,y,sz,col,f,al)=>{c.font=sz+'px '+f;c.fillStyle=col;c.textAlign=al||'center';c.fillText(t,x,y)};
+ let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#03110a');g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(0,0,W,H);
+ g=c.createRadialGradient(W/2,560,40,W/2,560,620);g.addColorStop(0,'rgba(57,255,110,.28)');g.addColorStop(1,'rgba(57,255,110,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ const lg=nl?null:await gimg('icon-192.png');if(lg){c.save();c.beginPath();c.moveTo(W/2-60,90);c.arcTo(W/2+60,90,W/2+60,210,30);c.arcTo(W/2+60,210,W/2-60,210,30);c.arcTo(W/2-60,210,W/2-60,90,30);c.arcTo(W/2-60,90,W/2+60,90,30);c.closePath();c.clip();c.drawImage(lg,W/2-60,90,120,120);c.restore()}
+ tx('LeanFuel',W/2,290,78,'#39ff6e',FH);tx('هدفي اليومي',W/2,360,44,'#8fb09b',FB);
+ const cx=W/2,cy=640,R=235,col=['#39ff6e','#00d9a6','#c6ff00'],fr=[T.p*4/T.k,T.c*4/T.k,T.f*9/T.k];c.lineWidth=44;c.lineCap='round';c.strokeStyle='rgba(255,255,255,.08)';c.beginPath();c.arc(cx,cy,R,0,6.2832);c.stroke();
+ let a=-Math.PI/2;fr.forEach((f,i)=>{const e=a+f*6.2832-.07;c.strokeStyle=col[i];c.beginPath();c.arc(cx,cy,R,a,Math.max(a+.01,e));c.stroke();a+=f*6.2832});
+ tx(String(Math.round(T.k)),cx,cy+40,170,'#b8ffcf',FH);tx('سعرة / يوم',cx,cy+105,40,'#8fb09b',FB);
+ [['بروتين',T.p,0],['كربوهيدرات',T.c,1],['دهون',T.f,2]].forEach(([n,v,i])=>{const x=W-120-i*300-130;c.fillStyle='rgba(255,255,255,.06)';c.beginPath();c.moveTo(x-130+30,980);c.arcTo(x+130,980,x+130,1120,30);c.arcTo(x+130,1120,x-130,1120,30);c.arcTo(x-130,1120,x-130,980,30);c.arcTo(x-130,980,x+130,980,30);c.fill();
+  tx(Math.round(v)+' غ',x,1060,58,col[i],FH);tx(n,x,1102,30,'#8fb09b',FB)});
+ const l=gw(),GL={cut:'تنشيف',keep:'تثبيت',bulk:'بناء نظيف'}[S.goal];let ln='هدفي: '+GL;if(l.length>1){const d=l[l.length-1].w-l[0].w;ln+='  ·  تقدّمي: '+(d>0?'+':'')+d.toFixed(1)+' كغ'}
+ tx(ln,W/2,1200,44,'#f2fff6',FB);tx('احسب خطتك الغذائية مع LeanFuel',W/2,1275,32,'#39ff6e',FB);return cv}
+$('shareb').onclick=async()=>{if(!T||!LAST)return;const b=$('shareb'),t=b.textContent;b.textContent='…جارٍ التحضير';b.disabled=true;try{let cv=await shareCard(),bl;try{bl=await new Promise((r,j)=>{try{cv.toBlob(r,'image/jpeg',.92)}catch(e){j(e)}})}catch(e){cv=await shareCard(true);bl=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92))}await saveBlob(bl,'LeanFuel-Result.jpg','image/jpeg')}catch(e){alert('تعذّر إنشاء البطاقة.')}b.textContent=t;b.disabled=false};
+
 /* استرجاع البيانات */
 try{const p=JSON.parse(localStorage.getItem('lf_p'));if(p){S.sex=p.sex;S.goal=p.goal;S.mc=p.mc;$('age').value=p.age;$('wt').value=p.w;$('ht').value=p.h;$('bf').value=p.bf;$('act2').value=p.af;
  [['sex',p.sex],['goal',p.goal],['mc',p.mc]].forEach(([id,v])=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==v)))}}catch(e){}
 try{const p=JSON.parse(localStorage.getItem('lf_p'));if(p&&p.sd&&status()&&$('age').value)calc(p.sd)}catch(e){}
+try{const sg=JSON.parse(localStorage.getItem('lf_seg'));if(sg){Object.assign(S,sg);[['sex',S.sex],['goal',S.goal],['mc',S.mc]].forEach(([id,v])=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==v)))}}catch(e){}
+try{const d=gdr();Object.entries(d).forEach(([k,v])=>{const el=$(k);if(el&&k!=='code')el.value=v});const lc=localStorage.getItem('lf_lastcode');$('code').value=d.code||lc||''}catch(e){}
+wRenderLog();wRender();rRender();remCheck();
 show();verify();if(WA){$('wal').innerHTML='<a class="btn o s" style="text-decoration:none;display:inline-block;margin-bottom:10px" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('مرحبًا، أريد الحصول على كود اشتراك LeanFuel')+'">💬 احصل على كودك عبر واتساب</a>';$('wal').classList.remove('hide')}
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 
