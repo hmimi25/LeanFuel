@@ -658,7 +658,7 @@ let PB=null,PI=null;
 async function openReport(){if(!T||!PLAN.length||!LAST)return;const b=$('dl'),t=b.textContent;b.textContent='…جارٍ إعداد الملف';b.disabled=true;
  try{let cv=await report();try{PI=await new Promise((r,j)=>{try{cv.toBlob(r,'image/jpeg',.93)}catch(e){j(e)}})}catch(e){cv=await report(true);PI=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93))}PB=pdfFromJpeg(new Uint8Array(await PI.arrayBuffer()),cv.width,cv.height);$('pvimg').src=URL.createObjectURL(PI);$('pvimg').classList.remove('z');$('pdfm').classList.add('on')}catch(e){alert('تعذّر إنشاء الملف، أعد المحاولة.')}
  b.textContent=t;b.disabled=false}
-async function saveBlob(b,name,type){const f=new File([b],name,{type});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'برنامجي الغذائي – FORMA'});return}}catch(e){if(e&&e.name==='AbortError')return}
+async function saveBlob(b,name,type){if(window.Android&&Android.saveFile){const r=new FileReader();r.onload=()=>Android.saveFile(String(r.result).split(',')[1],name,type);r.readAsDataURL(b);return}const f=new File([b],name,{type});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'برنامجي الغذائي – FORMA'});return}}catch(e){if(e&&e.name==='AbortError')return}
  const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)}
 $('pdfsave').onclick=()=>PB&&saveBlob(PB,'FORMA-'+(pName()||'Plan').replace(/\s+/g,'-')+'.pdf','application/pdf');
 $('imgsave').onclick=()=>PI&&saveBlob(PI,'FORMA-Plan.jpg','image/jpeg');
