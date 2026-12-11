@@ -1,7 +1,7 @@
 <div dir="rtl" align="right">
 
 <p align="center">
-  <img src="icon-512.png" alt="FORMA" width="120">
+  <img src="assets/icons/icon-512.png" alt="FORMA" width="120">
 </p>
 
 <h1 align="center">FORMA · وقود العضلات</h1>
@@ -89,3 +89,18 @@
 © جميع الحقوق محفوظة لفريق FORMA. لا يجوز نسخ التطبيق أو إعادة توزيعه أو بيعه دون إذن خطي.
 
 </div>
+
+## 📁 هيكل المشروع
+
+```
+index.html                 التطبيق
+admin.html                 لوحة التحكم
+sw.js                      Service Worker (يبقى في الجذر)
+manifest*.webmanifest      ملفات تثبيت التطبيق
+js/config.js               إعدادات Firebase وواتساب
+js/i18n.js                 الترجمة (عربي / Français / English)
+assets/icons/              أيقونات التطبيق
+assets/foods/              صور الأطعمة (f-<id>.jpg)
+assets/img/                صور الواجهة والشهادات والنتائج
+assets/video/              فيديوهات الخلفية
+```

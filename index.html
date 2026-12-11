@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FORMA – وقود العضلات</title>
-<script src="i18n.js"></script>
+<script src="js/i18n.js"></script>
 <meta name="theme-color" content="#020604">
 <script>try{["lf_dev","lf_act","lf_start"].forEach(k=>{if(!localStorage.getItem(k)){const m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));if(m)localStorage.setItem(k,decodeURIComponent(m[1]))}})}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;600;800&family=Lalezar&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#020604;--gold:#39ff6e;--cream:#b8ffcf;--cu:#00b84a;--tx:#f2fff6;--mu:#8fb09b;--gl:rgba(4,14,9,.66);--ln:rgba(255,255,255,.11)}
@@ -271,14 +271,14 @@ html[dir=ltr] .so,html[dir=ltr] .sh{text-align:left}
 </style>
 </head>
 <body>
-<video id="v1" class="bgv" src="bg.mp4" poster="bg.jpg" autoplay muted loop playsinline preload="auto"></video>
-<video id="v2" class="bgv off" src="bgb.mp4" poster="bg.jpg" muted loop playsinline preload="metadata"></video>
+<video id="v1" class="bgv" src="assets/video/bg.mp4" poster="assets/img/bg.jpg" autoplay muted loop playsinline preload="auto"></video>
+<video id="v2" class="bgv off" src="assets/video/bgb.mp4" poster="assets/img/bg.jpg" muted loop playsinline preload="metadata"></video>
 <div class="veil"></div>
 
 <section id="lock" class="hide">
 <button class="ins" id="inst2">📲 تثبيت</button>
 <div class="hero2">
-  <img class="lg0" src="icon-512.png" alt="FORMA">
+  <img class="lg0" src="assets/icons/icon-512.png" alt="FORMA">
   <h1>FORMA</h1>
   <p class="tg">وقود العضلات · تغذية ذكية بلا دهون</p>
   <p class="tg2">برنامجك الغذائي الشخصي بأطعمة جزائرية بسيطة، مبني على العلم ومن إعداد مدرّب معتمد.</p>
@@ -287,27 +287,27 @@ html[dir=ltr] .so,html[dir=ltr] .sh{text-align:left}
 </div>
 <div class="w">
  <section class="gl card rv ab"><h2>من نحن</h2>
-  <div class="abr"><img class="coach" src="coach.jpg" alt="Yassine Kalai"><div>
+  <div class="abr"><img class="coach" src="assets/img/coach.jpg" alt="Yassine Kalai"><div>
    <b class="cn">Yassine Kalai</b>
    <p>مدرّب لياقة معتمد وأخصائي تغذية (ISSA)، وحاصل على شهادة مدرّب لياقة من IFBB. أضع لك خطة غذائية بسيطة وعملية تحافظ على عضلاتك وتحرق الدهون، بأطعمة تجدها في كل بيت جزائري.</p></div></div>
  </section>
  <section class="rv"><h2>ما دور التطبيق؟</h2>
   <div class="tiles">
-   <div class="tile rv"><img src="f-chicken-breast.jpg" alt=""><b>حساب دقيق لسعراتك</b><p>معادلات علمية معتمدة تحدد احتياجك من السعرات والبروتين والكربوهيدرات والدهون.</p></div>
-   <div class="tile rv"><img src="f-rice.jpg" alt=""><b>برنامج 7 أيام</b><p>وجبات متنوعة، في كل وجبة مصدر بروتين وكربوهيدرات ودهون وألياف.</p></div>
-   <div class="tile rv"><img src="f-almonds.jpg" alt=""><b>حرية الاستبدال</b><p>بدّل أي مصدر بآخر مكافئ بلمسة واحدة، وأنت صاحب القرار.</p></div>
-   <div class="tile rv"><img src="f-dates.jpg" alt=""><b>وجبة مفتوحة كل 15 يومًا</b><p>لتبقى ملتزمًا طويلًا دون حرمان.</p></div>
+   <div class="tile rv"><img src="assets/foods/f-chicken-breast.jpg" alt=""><b>حساب دقيق لسعراتك</b><p>معادلات علمية معتمدة تحدد احتياجك من السعرات والبروتين والكربوهيدرات والدهون.</p></div>
+   <div class="tile rv"><img src="assets/foods/f-rice.jpg" alt=""><b>برنامج 7 أيام</b><p>وجبات متنوعة، في كل وجبة مصدر بروتين وكربوهيدرات ودهون وألياف.</p></div>
+   <div class="tile rv"><img src="assets/foods/f-almonds.jpg" alt=""><b>حرية الاستبدال</b><p>بدّل أي مصدر بآخر مكافئ بلمسة واحدة، وأنت صاحب القرار.</p></div>
+   <div class="tile rv"><img src="assets/foods/f-dates.jpg" alt=""><b>وجبة مفتوحة كل 15 يومًا</b><p>لتبقى ملتزمًا طويلًا دون حرمان.</p></div>
   </div>
  </section>
- <section class="rv"><h2>نتائج حقيقية</h2><div class="car" id="car"><div class="ci"><img src="r1.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="r2.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="r3.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="r4.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="r5.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="phys.jpg" alt="" loading="lazy"><span>نتيجة أحد المتدرّبين</span></div><div class="ci"><img src="chat.jpg" alt="" loading="lazy"><span>رسالة من أحد المتدرّبين</span></div><div class="ci"><img src="sem.jpg" alt="" loading="lazy"><span>من ندواتنا</span></div></div><div class="dots" id="dots"></div></section>
- <section class="rv"><h2>شهاداتنا</h2><div class="certs"><img src="cert1.jpg" alt="ISSA Certified Personal Trainer"><img src="cert2.jpg" alt="ISSA Nutritionist"><img src="cert3.jpg" alt="IFBB Personal Fitness Trainer"></div><p class="hint" style="text-align:center">المس الشهادة لتكبيرها</p></section>
+ <section class="rv"><h2>نتائج حقيقية</h2><div class="car" id="car"><div class="ci"><img src="assets/img/r1.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="assets/img/r2.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="assets/img/r3.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="assets/img/r4.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="assets/img/r5.jpg" alt="" loading="lazy"><span>قبل ← بعد</span></div><div class="ci"><img src="assets/img/phys.jpg" alt="" loading="lazy"><span>نتيجة أحد المتدرّبين</span></div><div class="ci"><img src="assets/img/chat.jpg" alt="" loading="lazy"><span>رسالة من أحد المتدرّبين</span></div><div class="ci"><img src="assets/img/sem.jpg" alt="" loading="lazy"><span>من ندواتنا</span></div></div><div class="dots" id="dots"></div></section>
+ <section class="rv"><h2>شهاداتنا</h2><div class="certs"><img src="assets/img/cert1.jpg" alt="ISSA Certified Personal Trainer"><img src="assets/img/cert2.jpg" alt="ISSA Nutritionist"><img src="assets/img/cert3.jpg" alt="IFBB Personal Fitness Trainer"></div><p class="hint" style="text-align:center">المس الشهادة لتكبيرها</p></section>
  <section class="gl card rv" style="text-align:center"><h2 style="justify-content:center">جاهز للبدء؟</h2><p id="wal" class="hide"></p><p class="hint" style="font-size:.95rem">أدخل كود الاشتراك في الشريط بالأسفل لتفعيل تطبيقك. كل كود يعمل مرة واحدة وعلى حساب واحد فقط. تواصل مع المدرّب للحصول على كودك.</p></section>
 </div>
 <div class="actbar"><div class="ab2"><div class="err" id="lerr"></div><div class="abr2"><input id="code" placeholder="XXXX-XXXX-XXXX" maxlength="14" autocomplete="off" autocapitalize="characters"><button class="btn" id="act">تفعيل</button></div></div></div>
 </section>
 
 <main id="app" class="w hide">
-<header class="top"><div class="who"><img src="icon-192.png" alt=""><div><small>مرحبًا بك 👋</small><b>FORMA</b></div></div><span class="pill" id="sub"></span></header>
+<header class="top"><div class="who"><img src="assets/icons/icon-192.png" alt=""><div><small>مرحبًا بك 👋</small><b>FORMA</b></div></div><span class="pill" id="sub"></span></header>
 
 <div id="renew" class="gl card renew hide"></div>
 <section class="pg on" id="pg1">
@@ -399,7 +399,7 @@ html[dir=ltr] .so,html[dir=ltr] .sh{text-align:left}
 <div class="sheet" id="lbx"><img id="lbi" alt=""></div>
 <div id="pdfm"><div class="pv"><img id="pvimg" alt=""></div><p class="hint" style="text-align:center">المس الصفحة للتكبير والتصغير</p>
 <div class="pa"><button class="btn" id="pdfsave">💾 حفظ / مشاركة PDF</button><button class="btn o" id="imgsave">🖼 حفظ كصورة</button><button class="btn o" id="pdfopen">👁 فتح الملف</button><button class="btn o" id="pdfx">✕ إغلاق</button></div></div>
-<script src="config.js"></script>
+<script src="js/config.js"></script>
 <script>
 
 /* ===== الاشتراك (كود لمرة واحدة عبر Firebase) ===== */
@@ -524,7 +524,7 @@ function reapply(){const s=gsw();Object.keys(s.k).forEach(k=>{const[d,mi,ri]=k.s
 let SWK=null;
 function openSwap(d,mi,ri){const ml=PLAN[d][mi],row=ml.rows[ri],x=row[0];SWK={d,mi,ri};
  $('swt').textContent='بدّل '+RL[x.r]+' – '+x.n;
- $('swl').innerHTML=FD.filter(f=>f.r===x.r&&f.s.includes(ml.sl)&&f!==x).map(f=>{const g=amtFor(f,row[2],row[1]);return `<button class="so" data-i="${FD.indexOf(f)}"><img class="fi" src="f-${f.i}.jpg" alt=""><div class="nm"><b>${f.n}</b><small>${Math.round(f.k*g/100)} سعرة</small></div><em><b>${f.u?(g/f.u)+' '+f.ul:g+' غ'}</b></em></button>`}).join('');
+ $('swl').innerHTML=FD.filter(f=>f.r===x.r&&f.s.includes(ml.sl)&&f!==x).map(f=>{const g=amtFor(f,row[2],row[1]);return `<button class="so" data-i="${FD.indexOf(f)}"><img class="fi" src="assets/foods/f-${f.i}.jpg" alt=""><div class="nm"><b>${f.n}</b><small>${Math.round(f.k*g/100)} سعرة</small></div><em><b>${f.u?(g/f.u)+' '+f.ul:g+' غ'}</b></em></button>`}).join('');
  $('sws').classList.add('on')}
 function renderPlan(){
   $('days').innerHTML=PLAN.map((m,i)=>`<button class="${i===DAY?'on':''}" data-i="${i}">اليوم ${i+1}${m.some(x=>x.open)?' 🎉':''}</button>`).join('');
@@ -534,7 +534,7 @@ function renderPlan(){
     const h=m.map((ml,mi)=>{tk+=ml.t.k;tp+=ml.t.p;tc+=ml.t.c;tf+=ml.t.f;
       if(ml.open){const K=Math.round(ml.t.k),k=d+'|'+mi+'|0';return `<div class="meal open" style="--i:${mi}"><div class="mh"><b>🎉 وجبة مفتوحة</b><span>≈ ${K} سعرة</span></div><div class="it${dn.k[k]?' done':''}" data-k="${k}" style="--i:${mi*3}"><div class="fi fo">🎉</div><div class="nm"><b>اختر ما تشتهيه</b><small>كسكس، شخشوخة، بيتزا… ضمن ≈ ${K} سعرة</small></div><em><b>${K}</b><small>سعرة</small></em></div><p class="hint">استمتع بها دون ذنب: ابدأ بالبروتين، ثم عُد لبرنامجك في الوجبة التالية.</p></div>`}
       return `<div class="meal" style="--i:${mi}"><div class="mh"><b>${ME[ml.nm]||'🍽'} ${ml.nm}</b><span>${Math.round(ml.t.k)} سعرة · ب${Math.round(ml.t.p)} · ك${Math.round(ml.t.c)} · د${Math.round(ml.t.f)}</span></div>`+
-      ml.rows.map(([x,g],ri)=>`<div class="it${dn.k[d+'|'+mi+'|'+ri]?' done':''}" data-k="${d}|${mi}|${ri}" style="--i:${mi*3+ri}"><img class="fi" src="f-${x.i}.jpg" alt="" loading="lazy"><div class="nm"><b>${x.n}</b><small>${RL[x.r]} · ${Math.round(x.k*g/100)} سعرة</small></div><em>${x.u?'<b>'+(g/x.u)+' '+x.ul+'</b><small>'+g+' غ</small>':'<b>'+g+' غ</b>'}</em><button class="sw" data-s="${d}|${mi}|${ri}" aria-label="بدّل المصدر">⇄</button></div>`).join('')+'</div>'}).join('');
+      ml.rows.map(([x,g],ri)=>`<div class="it${dn.k[d+'|'+mi+'|'+ri]?' done':''}" data-k="${d}|${mi}|${ri}" style="--i:${mi*3+ri}"><img class="fi" src="assets/foods/f-${x.i}.jpg" alt="" loading="lazy"><div class="nm"><b>${x.n}</b><small>${RL[x.r]} · ${Math.round(x.k*g/100)} سعرة</small></div><em>${x.u?'<b>'+(g/x.u)+' '+x.ul+'</b><small>'+g+' غ</small>':'<b>'+g+' غ</b>'}</em><button class="sw" data-s="${d}|${mi}|${ri}" aria-label="بدّل المصدر">⇄</button></div>`).join('')+'</div>'}).join('');
     return `<div class="pd" ${d!==DAY?'style="display:none"':''}>${h}<div class="tot">المجموع: ${Math.round(tk)} سعرة · بروتين ${Math.round(tp)} غ · كربوهيدرات ${Math.round(tc)} غ · دهون ${Math.round(tf)} غ</div></div>`};
   $('plan').innerHTML=PLAN.map((m,d)=>one(m,d)).join('');updProg();openInfo()
 }
@@ -604,7 +604,7 @@ async function report(nl){
  // header
  let g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,'#0b2a1a');g.addColorStop(1,'#020604');c.fillStyle=g;c.fillRect(0,0,W,168);
  c.fillStyle='#39ff6e';c.fillRect(0,168,W,6);
- const lg=nl?null:await gimg('icon-192.png');if(lg){c.save();rr(W-48-104,32,104,104,26);c.clip();c.drawImage(lg,W-48-104,32,104,104);c.restore()}
+ const lg=nl?null:await gimg('assets/icons/icon-192.png');if(lg){c.save();rr(W-48-104,32,104,104,26);c.clip();c.drawImage(lg,W-48-104,32,104,104);c.restore()}
  tx('برنامجي الغذائي',W-48-104-24,88,66,'#39ff6e',FH);
  tx('FORMA · خطة 7 أيام للحفاظ على الكتلة العضلية بلا دهون',W-48-104-24,134,27,'#8fb09b',FB);
  const GL={cut:'تنشيف',keep:'تثبيت الوزن',bulk:'بناء نظيف'}[LAST.goal];
@@ -672,7 +672,7 @@ function shopData(){const m=new Map();PLAN.forEach(day=>day.forEach(ml=>{if(ml.o
  return [['P','🍗 البروتين'],['C','🍚 الكربوهيدرات'],['F','🥜 الدهون'],['V','🥗 الخضر والفواكه']].map(([r,t])=>[t,[...m].filter(([x])=>x.r===r).map(([x,g])=>({x,txt:x.u?Math.round(g/x.u)+' '+x.ul:(g*(x.w||1)>=1000?(g*(x.w||1)/1000).toFixed(1)+' كغ':Math.max(10,Math.round(g*(x.w||1)/10)*10)+' غ')})).sort((a,b)=>a.x.n.localeCompare(b.x.n,'ar'))])}
 const gsh=()=>{try{const d=JSON.parse(localStorage.getItem('lf_shop'));return d&&d.sd===seed?d:{sd:seed,k:{}}}catch(e){return{sd:seed,k:{}}}};
 function shopRender(){const d=gsh();let tot=0,ok=0;$('shl').classList.toggle('hb',!!d.h);$('shhb').checked=!!d.h;
- $('shl').innerHTML=shopData().map(([t,it])=>{if(!it.length)return'';const n=it.filter(o=>d.k[o.x.i]).length;tot+=it.length;ok+=n;return `<details class="shd" open><summary class="shg">${t} <small>${n}/${it.length}</small></summary><div class="shgr">`+it.map(o=>`<button class="sh${d.k[o.x.i]?' ok':''}" data-i="${o.x.i}"><img src="f-${o.x.i}.jpg" alt="" loading="lazy"><span>${SHORT(o.x.n)}</span><em>${o.txt}</em></button>`).join('')+'</div></details>'}).join('');
+ $('shl').innerHTML=shopData().map(([t,it])=>{if(!it.length)return'';const n=it.filter(o=>d.k[o.x.i]).length;tot+=it.length;ok+=n;return `<details class="shd" open><summary class="shg">${t} <small>${n}/${it.length}</small></summary><div class="shgr">`+it.map(o=>`<button class="sh${d.k[o.x.i]?' ok':''}" data-i="${o.x.i}"><img src="assets/foods/f-${o.x.i}.jpg" alt="" loading="lazy"><span>${SHORT(o.x.n)}</span><em>${o.txt}</em></button>`).join('')+'</div></details>'}).join('');
  $('shp').textContent='✓ '+ok+' / '+tot}
 $('shop').onclick=()=>{if(!PLAN.length)return;shopRender();$('shs').classList.add('on')};
 $('shl').onclick=e=>{const b=e.target.closest('.sh');if(!b)return;const d=gsh();if(d.k[b.dataset.i])delete d.k[b.dataset.i];else d.k[b.dataset.i]=1;localStorage.setItem('lf_shop',JSON.stringify(d));b.classList.toggle('ok');hap(10);shopRender()};
@@ -720,7 +720,7 @@ async function rPerm(){if(!('Notification' in window)){alert('متصفحك لا 
 ['ron','rwt'].forEach(id=>$(id).onchange=async()=>{const r=gR();if($(id).checked&&!(await rPerm())){$(id).checked=false;return}r[id==='ron'?'on':'water']=$(id).checked;sR(r)});
 $('rtimes').oninput=e=>{const r=gR();r.t=r.t||RD.slice();r.t[+e.target.dataset.i]=e.target.value;sR(r)};
 const am=(t,m)=>{const[h,n]=t.split(':').map(Number),x=h*60+n+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
-function notify(t,b){navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(g=>g?g.showNotification(t,{body:b,icon:'icon-192.png',badge:'icon-192.png',tag:t}):new Notification(t,{body:b})).catch(()=>{})}
+function notify(t,b){navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(g=>g?g.showNotification(t,{body:b,icon:'assets/icons/icon-192.png',badge:'assets/icons/icon-192.png',tag:t}):new Notification(t,{body:b})).catch(()=>{})}
 function remCheck(){const r=gR();if(!(r.on||r.water)||!('Notification' in window)||Notification.permission!=='granted')return;const n=new Date(),hm=n.toTimeString().slice(0,5),day=dayK(n.getTime());r.f=r.f||{};
  const fire=(k,t,b)=>{if(r.f[k]===day)return;r.f[k]=day;sR(r);notify(t,b)};
  if(r.on)(r.t||RD).forEach((t,i)=>{if(hm>=t&&hm<=am(t,10)&&t<=am(t,10))fire('m'+i,'🍽 وقت وجبتك','حان موعد وجبتك. افتح FORMA لترى ما تأكله.')});
@@ -732,7 +732,7 @@ async function shareCard(nl){try{await Promise.all([document.fonts.load('30px La
  const tx=(t,x,y,sz,col,f,al)=>{c.font=sz+'px '+f;c.fillStyle=col;c.textAlign=al||'center';c.fillText(t,x,y)};
  let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#03110a');g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(0,0,W,H);
  g=c.createRadialGradient(W/2,560,40,W/2,560,620);g.addColorStop(0,'rgba(57,255,110,.28)');g.addColorStop(1,'rgba(57,255,110,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
- const lg=nl?null:await gimg('icon-192.png');if(lg){c.save();c.beginPath();c.moveTo(W/2-60,90);c.arcTo(W/2+60,90,W/2+60,210,30);c.arcTo(W/2+60,210,W/2-60,210,30);c.arcTo(W/2-60,210,W/2-60,90,30);c.arcTo(W/2-60,90,W/2+60,90,30);c.closePath();c.clip();c.drawImage(lg,W/2-60,90,120,120);c.restore()}
+ const lg=nl?null:await gimg('assets/icons/icon-192.png');if(lg){c.save();c.beginPath();c.moveTo(W/2-60,90);c.arcTo(W/2+60,90,W/2+60,210,30);c.arcTo(W/2+60,210,W/2-60,210,30);c.arcTo(W/2-60,210,W/2-60,90,30);c.arcTo(W/2-60,90,W/2+60,90,30);c.closePath();c.clip();c.drawImage(lg,W/2-60,90,120,120);c.restore()}
  tx('FORMA',W/2,290,78,'#39ff6e',FH);tx('هدفي اليومي',W/2,360,44,'#8fb09b',FB);
  const cx=W/2,cy=640,R=235,col=['#39ff6e','#00d9a6','#c6ff00'],fr=[T.p*4/T.k,T.c*4/T.k,T.f*9/T.k];c.lineWidth=44;c.lineCap='round';c.strokeStyle='rgba(255,255,255,.08)';c.beginPath();c.arc(cx,cy,R,0,6.2832);c.stroke();
  let a=-Math.PI/2;fr.forEach((f,i)=>{const e=a+f*6.2832-.07;c.strokeStyle=col[i];c.beginPath();c.arc(cx,cy,R,a,Math.max(a+.01,e));c.stroke();a+=f*6.2832});

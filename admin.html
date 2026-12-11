@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#020604"><link rel="manifest" href="manifest-admin.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#020604"><title>لوحة تحكم FORMA</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#020604"><link rel="manifest" href="manifest-admin.webmanifest"><link rel="apple-touch-icon" href="assets/icons/icon-192.png"><meta name="theme-color" content="#020604"><title>لوحة تحكم FORMA</title>
 <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;600;800&family=Lalezar&display=swap" rel="stylesheet">
 <style>
 :root{--g:#39ff6e;--c:#b8ffcf;--mu:#8fb09b;--ln:rgba(57,255,110,.2)}*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -40,7 +40,7 @@ details{margin:8px 0;background:rgba(255,255,255,.04);border-radius:16px;padding
 <div class="card"><h2>الأكواد</h2><div class="tabs" id="tabs"></div><input id="fq" placeholder="🔍 بحث بالكود" style="margin:8px 0"><div id="cl"></div></div>
 </div></div>
 
-<script src="config.js"></script>
+<script src="js/config.js"></script>
 <script>
 const $=id=>document.getElementById(id),KEY=typeof API_KEY!=='undefined'?API_KEY:'',DB=String(DB_URL).replace(/\/$/,''),EM=typeof ADMIN_EMAIL!=='undefined'?ADMIN_EMAIL:'admin@leanfuel.app';
 const PL={30:'شهر',90:'3 أشهر',365:'سنة',0:'دائم'},DUR=[30,90,365,0],AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -71,7 +71,7 @@ function render(){const rows=money(),rev=rows.reduce((s,r)=>s+r.rev,0),n=rows.re
    const info=TAB==='active'?(o.dur?'ينتهي '+fd(exp)+' · متبقي '+left+' يوم':'دائم')+' · فُعّل '+fd(o.claim.t):TAB==='expired'?'انتهى '+fd(exp):TAB==='issued'?'أُصدر '+fd(o.iss)+' · '+fm(price(o)):'';
    return`<div class="cr"><div class="cd"><code data-c="${c}">${c}</code><small>${info}</small></div>${TAB==='stock'?`<button class="s" data-a="is" data-c="${c}">إصدار</button>`:''}<button class="o s" data-a="${o.revoked?'un':'rv'}" data-c="${c}">${o.revoked?'تفعيل':'إلغاء'}</button>${o.claim?`<button class="o s" data-a="fr" data-c="${c}">تحرير</button>`:''}</div>`}).join('')+(x.length>120?`<div class="hint">يُعرض أول 120 فقط، استعمل البحث.</div>`:'')+'</details>'}).join('')}
 async function load(){CODES=await api('GET','/codes')||{};let c=await api('GET','/cfg');if(!c){try{c=JSON.parse(localStorage.getItem('cfgd'))}catch(e){}}if(c&&c.prices)CFG.prices=Object.assign({},CFG.prices,c.prices);$('pr').innerHTML='';render()}
-$('go').onclick=async()=>{const e=$('le');e.textContent='';if(!KEY||KEY.startsWith('PUT'))return e.textContent='ضع مفتاح API_KEY في config.js أولًا.';try{$('go').disabled=true;await login($('pw').value);$('lg').classList.add('hide');$('ap').classList.remove('hide');await load()}catch(x){e.textContent='كود الإدارة غير صحيح أو الإعداد ناقص ('+x.message+').'}$('go').disabled=false};
+$('go').onclick=async()=>{const e=$('le');e.textContent='';if(!KEY||KEY.startsWith('PUT'))return e.textContent='ضع مفتاح API_KEY في js/config.js أولًا.';try{$('go').disabled=true;await login($('pw').value);$('lg').classList.add('hide');$('ap').classList.remove('hide');await load()}catch(x){e.textContent='كود الإدارة غير صحيح أو الإعداد ناقص ('+x.message+').'}$('go').disabled=false};
 let DP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e});$('ins').onclick=$('ins2').onclick=()=>{if(DP){DP.prompt();DP=null}else alert('لتثبيت اللوحة: من قائمة المتصفح (⋮ أو زر المشاركة) اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».')};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 $('pw').onkeydown=e=>e.key==='Enter'&&$('go').click();
