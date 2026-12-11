@@ -268,9 +268,18 @@ img{decoding:async}
 .lng{width:auto!important;min-width:0;flex:none;position:fixed;top:max(env(safe-area-inset-top),12px);right:14px;z-index:46;font:inherit;font-size:.78rem;padding:5px 8px;border-radius:14px;background:rgba(4,14,9,.93);border:1px solid var(--ln);color:var(--gold)}
 .top .lng{position:static;margin-inline-start:auto;margin-inline-end:8px}
 html[dir=ltr] .so,html[dir=ltr] .sh{text-align:left}
+#intro{position:fixed;inset:0;z-index:9999;background:#020202;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s}
+#intro video{width:100%;height:100%;object-fit:contain}
+#intro.out{opacity:0;visibility:hidden;pointer-events:none}
 </style>
 </head>
 <body>
+<div id="intro"><video id="introv" src="assets/video/intro.mp4" poster="assets/img/intro-poster.jpg" muted playsinline autoplay preload="auto"></video></div>
+<script>(function(){var d=document.getElementById('intro'),v=document.getElementById('introv'),k=0;
+function end(){if(k)return;k=1;d.classList.add('out');setTimeout(function(){d.remove()},700)}
+try{if(sessionStorage.getItem('lf_intro')){d.remove();return}sessionStorage.setItem('lf_intro','1')}catch(e){}
+v.addEventListener('ended',function(){setTimeout(end,250)});v.addEventListener('error',end);d.addEventListener('click',end);
+var p=v.play();if(p&&p.catch)p.catch(function(){setTimeout(end,1200)});setTimeout(end,7000)})();</script>
 <video id="v1" class="bgv" src="assets/video/bg.mp4" poster="assets/img/bg.jpg" autoplay muted loop playsinline preload="auto"></video>
 <video id="v2" class="bgv off" src="assets/video/bgb.mp4" poster="assets/img/bg.jpg" muted loop playsinline preload="metadata"></video>
 <div class="veil"></div>
