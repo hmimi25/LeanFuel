@@ -433,7 +433,7 @@ const LIM={30:1,90:2};let SRVQ=null;
 async function srvCount(){const a=getAct();if(!a||!LIM[a.d]||!dbOk())return null;const st=a.st||Date.now(),p=Math.floor((Date.now()-st)/(30*864e5)),u=cu(a.code)+'/calc/'+p;try{const r=await fetch(u+'.json');if(!r.ok)throw 0;const d=await r.json();return{n:d&&d.n||0,u}}catch(e){return null}}
 const srvInc=q=>fetch(q.u+'.json',{method:'PUT',body:JSON.stringify({n:q.n+1,dev:DEV})}).catch(()=>{});
 async function syncQ(){const q=await srvCount();if(!q)return;const l=quota();if(l){l.c.n=Math.max(l.c.n,q.n);localStorage.setItem('lf_calc',JSON.stringify(l.c));qhint()}}
-function quota(){const a=getAct();if(!a||!LIM[a.d])return null;const st=a.st||Date.now(),p=Math.floor((Date.now()-st)/(30*864e5));let c=null;try{c=JSON.parse(localStorage.getItem('lf_calc'))}catch(e){}if(!c||c.code!==a.code||c.p!==p)c={code:a.code,p,n:0};return{c,lim:LIM[a.d],next:st+(p+1)*30*864e5}}
+function quota(){const a=getAct();if(!a||!LIM[a.d])return null;const st=a.st||Date.now(),p=Math.floor((Date.now()-st)/(30*864e5));let c=null;try{c=JSON.parse(localStorage.getItem('lf_calc'))}catch(e){}if(!c||c.code!==a.code||c.p!==p||c.st!==st)c={code:a.code,p,st,n:0};return{c,lim:LIM[a.d],next:st+(p+1)*30*864e5}}
 function qhint(){const q=quota();$('cl').textContent=q?'المتبقي هذا الشهر: '+(q.lim-q.c.n)+' من '+q.lim+' (يتجدد كل 30 يومًا)':'حسابات غير محدودة ✓'}
 const WA=typeof WA_NUMBER!=='undefined'?String(WA_NUMBER).replace(/\D/g,''):'';
 function renewBox(){const a=getAct(),b=$('renew');if(!a||!a.exp){b.classList.add('hide');$('subinfo').textContent='اشتراكك دائم.';return}const d=Math.ceil((a.exp-Date.now())/864e5);$('subinfo').textContent='المتبقي من اشتراكك: '+d+' يوم.';if(d>7){b.classList.add('hide');return}
