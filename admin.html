@@ -102,7 +102,7 @@ $('rmg').onclick=async()=>{const c=RC,o=CODES[c],m=rmode(),now=Date.now(),nm=$('
  if(m==='dev')u={claim:null,nm:nm||null};
  else{const h=(o.h||[]).slice();if(when(o))h.push({t:when(o),pr:price(o),dur:o.dur,re:o.re||0});
   u={h,dur:+$('rmd').value,iss:now,pr:+$('rmp').value||0,re:1,nm:nm||null,claim:m==='same'&&o.claim?{t:{'.sv':'timestamp'},dev:o.claim.dev}:null}}
- try{$('rmg').disabled=true;await api('PATCH','/codes/'+c,u);if(m!=='dev')try{await api('DELETE','/calc/'+c)}catch(x){}CODES[c]=(await api('GET','/codes/'+c))||o;$('rm').classList.remove('on');TAB=m==='same'?'active':m==='other'?'issued':'issued';render();cp(c);toast(m==='dev'?'✓ تم تحرير الكود':'✓ تم التجديد وسُجّل البيع')}catch(x){alert('تعذّر التنفيذ ('+x.message+')')}$('rmg').disabled=false};
+ try{$('rmg').disabled=true;await api('PATCH','/codes/'+c,u);if(m!=='dev')try{await api('DELETE','/codes/'+c+'/calc')}catch(x){}CODES[c]=(await api('GET','/codes/'+c))||o;$('rm').classList.remove('on');TAB=m==='same'?'active':m==='other'?'issued':'issued';render();cp(c);toast(m==='dev'?'✓ تم تحرير الكود':'✓ تم التجديد وسُجّل البيع')}catch(x){alert('تعذّر التنفيذ ('+x.message+')')}$('rmg').disabled=false};
 document.addEventListener('click',async e=>{const t=e.target;
  if(t.dataset.cp)return cp(t.dataset.cp);
  if(t.dataset.wa){const base=location.href.replace(/admin\.html.*$/,'');return window.open('https://wa.me/?text='+encodeURIComponent('كود اشتراك FORMA: '+t.dataset.wa+'\nحمّل التطبيق وأدخل الكود: '+base),'_blank')}
