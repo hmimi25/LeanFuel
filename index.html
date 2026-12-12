@@ -439,7 +439,8 @@ const WA=typeof WA_NUMBER!=='undefined'?String(WA_NUMBER).replace(/\D/g,''):'';
 function renewBox(){const a=getAct(),b=$('renew');if(!a||!a.exp){b.classList.add('hide');$('subinfo').textContent='اشتراكك دائم.';return}const d=Math.ceil((a.exp-Date.now())/864e5);$('subinfo').textContent='المتبقي من اشتراكك: '+d+' يوم.';if(d>7){b.classList.add('hide');return}
  const up=a.d<=90?' وللتوفير، رقِّ إلى اشتراك أكبر.':'';b.innerHTML='⏳ ينتهي اشتراكك بعد <b>'+Math.max(d,0)+'</b> يوم.'+up+(WA?'<a class="btn" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('مرحبًا، أريد تجديد اشتراكي في FORMA')+'">💬 جدّد عبر واتساب</a>':'<p class="hint">تواصل مع المدرّب للتجديد.</p>');b.classList.remove('hide')}
 function show(){const ok=status();document.body.classList.toggle('in',ok);vid(ok);$('lock').classList.toggle('hide',ok);$('app').classList.toggle('hide',!ok);if(ok){qhint();renewBox();const a=getAct();$('sub').textContent=a.exp?'الاشتراك ساري حتى '+new Date(a.exp).toLocaleDateString((LANG==='ar'?'ar-DZ':LANG)):'اشتراك دائم ✓'}}
-async function verify(){const a=getAct();if(!a||!dbOk()||!navigator.onLine)return;try{const r=await getC(a.code);if(r===null||r.revoked||(r.claim&&r.claim.dev!==DEV)){localStorage.removeItem('lf_act');document.cookie='lf_act=;max-age=0;path=/';show();return}if(r.claim&&typeof r.dur==='number'){const ex=r.dur?r.claim.t+r.dur*864e5:0;if(ex!==a.exp||r.dur!==a.d||r.claim.t!==a.st){localStorage.setItem('lf_act',JSON.stringify(Object.assign({},a,{exp:ex,d:r.dur,st:r.claim.t})));show()}}syncQ()}catch(e){}}
+async function syncName(){const a=getAct(),n=pName();if(!a||!n||!dbOk()||!navigator.onLine)return;try{const u=cu(a.code)+'/nm.json',r=await fetch(u);if(!r.ok||await r.json()!==null)return;await fetch(u,{method:'PUT',body:JSON.stringify(n.slice(0,60))})}catch(e){}}
+async function verify(){const a=getAct();if(!a||!dbOk()||!navigator.onLine)return;try{const r=await getC(a.code);if(r===null||r.revoked||!r.claim||r.claim.dev!==DEV){localStorage.removeItem('lf_act');document.cookie='lf_act=;max-age=0;path=/';show();return}if(r.claim&&typeof r.dur==='number'){const ex=r.dur?r.claim.t+r.dur*864e5:0;if(ex!==a.exp||r.dur!==a.d||r.claim.t!==a.st){localStorage.setItem('lf_act',JSON.stringify(Object.assign({},a,{exp:ex,d:r.dur,st:r.claim.t})));show()}}syncQ();syncName()}catch(e){}}
 $('code').oninput=e=>{let v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);e.target.value=v.match(/.{1,4}/g)?.join('-')||''};
 $('act').onclick=async()=>{const c=$('code').value.trim(),e=$('lerr'),b=$('act');
  if(!dbOk()){e.textContent='لم يتم ربط قاعدة البيانات بعد (راجع README).';return}
@@ -588,7 +589,7 @@ $('fdok').onclick=()=>{const ex=[...$('fdl').querySelectorAll('.fc:not(.on)')].m
  if(FDGO){FDGO=false;FDCH=false;$('go').onclick();return}
  if(FDCH&&PLAN.length){localStorage.removeItem('lf_sw');makePlan();renderPlan()}FDCH=false};
 $('fdb').onclick=$('fdb2').onclick=openFd;fdCount();
-$('go').onclick=async()=>{if(localStorage.getItem('lf_ex')===null){FDGO=true;openFd();return}SRVQ=await srvCount();calc();SRVQ=null};
+$('go').onclick=async()=>{if(localStorage.getItem('lf_ex')===null){FDGO=true;openFd();return}SRVQ=await srvCount();calc();SRVQ=null;syncName()};
 $('shuf').onclick=()=>{seed=Math.floor(Math.random()*1e5);makePlan();renderPlan()};
 $('dl').onclick=openReport;
 /* تثبيت التطبيق */

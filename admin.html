@@ -76,13 +76,14 @@ function render(){const rows=money(),rev=rows.reduce((s,r)=>s+r.rev,0),n=rows.re
  if(!$('pr').children.length)$('pr').innerHTML=DUR.map(d=>`<div><label class="hint">سعر ${PL[d]}</label><input type="number" inputmode="numeric" data-p="${d}" value="${CFG.prices[d]||''}" placeholder="0"></div>`).join('');
  const g={soon:[]};ORD.forEach(k=>g[k]=[]);Object.entries(CODES).forEach(([c,o])=>{const k=stt(o);g[k].push([c,o]);if(k==='active'&&leftD(o)<=7)g.soon.push([c,o])});
  $('st').innerHTML=`<div><b>${fm(rev)}</b><small>الإيراد</small></div><div><b>${g.active.length}</b><small>فعّالة</small></div><div><b style="color:${g.soon.length?'#ffb15c':'#39ff6e'}">${g.soon.length}</b><small>تنتهي قريبًا</small></div>`;
- $('tabs').innerHTML=['active','soon','expired','issued','stock','revoked'].map(k=>`<button class="${k===TAB?'on':''}" data-t="${k}">${k==='issued'?'مُصدَرة':ST[k]} (${g[k].length})</button>`).join('');
+ $('tabs').innerHTML=['active','soon','expired','issued','stock','revoked'].filter(k=>k!=='revoked'||g.revoked.length).map(k=>`<button class="${k===TAB?'on':''}" data-t="${k}">${k==='issued'?'مُصدَرة':ST[k]} (${g[k].length})</button>`).join('');
+ if(TAB==='revoked'&&!g.revoked.length)TAB='stock';
  const q=$('fq').value.trim().toUpperCase();let l=g[TAB].filter(([c,o])=>!q||c.includes(q)||(o.nm||'').toUpperCase().includes(q));
  if(!l.length){$('cl').innerHTML='<div class="hint" style="text-align:center;padding:16px">لا توجد أكواد هنا.</div>';return}
  $('cl').innerHTML=DUR.map(d=>{const x=l.filter(([c,o])=>o.dur===d).sort((a,b)=>when(b[1])-when(a[1]));if(!x.length)return'';
   return`<details ${TAB==='active'||TAB==='soon'||x.length<=8?'open':''}><summary><span>اشتراك ${PL[d]} <span class="tag active">${x.length}</span></span><button class="o s" data-all="${d}" style="margin:0">📋 نسخ الكل</button></summary>`+x.slice(0,120).map(([c,o])=>{const exp=o.claim&&o.dur?o.claim.t+o.dur*864e5:0,left=exp?Math.ceil((exp-Date.now())/864e5):0;
    const live=TAB==='active'||TAB==='soon',nmx=(o.nm?'👤 <span class="nm">'+o.nm+'</span> · ':'')+(o.h&&o.h.length?(o.h.length+1)+' تفعيلات · ':''),info=nmx+(live?(o.dur?'ينتهي '+fd(exp)+' · متبقي '+left+' يوم':'دائم')+' · فُعّل '+fd(o.claim.t):TAB==='expired'?'انتهى '+fd(exp):TAB==='issued'?'أُصدر '+fd(o.iss)+' · '+fm(price(o)):'');
-   return`<div class="cr"><div class="cd"><code data-c="${c}">${c}</code><small>${info}</small></div>${TAB==='stock'?`<button class="s" data-a="is" data-c="${c}">إصدار</button>`:''}<button class="o s" data-a="${o.revoked?'un':'rv'}" data-c="${c}">${o.revoked?'تفعيل':'إلغاء'}</button>${o.claim?`<button class="s" data-a="rn" data-c="${c}">🔄 تجديد</button>`:''}</div>`}).join('')+(x.length>120?`<div class="hint">يُعرض أول 120 فقط، استعمل البحث.</div>`:'')+'</details>'}).join('')}
+   return`<div class="cr"><div class="cd"><code data-c="${c}">${c}</code><small>${info}</small></div>${TAB==='stock'?`<button class="s" data-a="is" data-c="${c}">إصدار</button>`:''}${TAB==='stock'?'':`<button class="o s" data-a="${o.revoked?'un':'rv'}" data-c="${c}">${o.revoked?'↩ للمخزون':'إلغاء'}</button>`}${o.claim?`<button class="s" data-a="rn" data-c="${c}">🔄 تجديد</button>`:''}</div>`}).join('')+(x.length>120?`<div class="hint">يُعرض أول 120 فقط، استعمل البحث.</div>`:'')+'</details>'}).join('')}
 async function load(){CODES=await api('GET','/codes')||{};let c=await api('GET','/cfg');if(!c){try{c=JSON.parse(localStorage.getItem('cfgd'))}catch(e){}}if(c&&c.prices)CFG.prices=Object.assign({},CFG.prices,c.prices);$('pr').innerHTML='';render()}
 $('go').onclick=async()=>{const e=$('le');e.textContent='';if(!KEY||KEY.startsWith('PUT'))return e.textContent='ضع مفتاح API_KEY في js/config.js أولًا.';try{$('go').disabled=true;await login($('pw').value);$('lg').classList.add('hide');$('ap').classList.remove('hide');await load()}catch(x){e.textContent='كود الإدارة غير صحيح أو الإعداد ناقص ('+x.message+').'}$('go').disabled=false};
 let DP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e});$('ins').onclick=$('ins2').onclick=()=>{if(DP){DP.prompt();DP=null}else alert('لتثبيت اللوحة: من قائمة المتصفح (⋮ أو زر المشاركة) اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».')};
@@ -109,8 +110,8 @@ document.addEventListener('click',async e=>{const t=e.target;
  const cd=t.closest('code[data-c]');if(cd)return cp(cd.dataset.c);
  const all=t.closest('[data-all]');if(all){e.preventDefault();const d=+all.dataset.all,l=Object.entries(CODES).filter(([c,o])=>stt(o)===TAB&&o.dur===d).map(x=>x[0]);return cp(l.join('\n'))}
  const b=t.closest('button[data-a]');if(!b)return;const c=b.dataset.c,a=b.dataset.a;if(a==='rn')return openRn(c);
- try{if(a==='rv'){if(!confirm('إلغاء هذا الكود؟ لن يُحسب في الأرباح.'))return;await api('PUT','/codes/'+c+'/revoked',true);CODES[c].revoked=true}
- else if(a==='un'){await api('DELETE','/codes/'+c+'/revoked');delete CODES[c].revoked}
+ try{if(a==='rv'){if(!confirm('إلغاء هذا الكود؟ يعود إلى المخزون جاهزًا لإصداره من جديد، ويتوقف اشتراك صاحبه ولا يُحتسب في الأرباح.'))return;const n={dur:CODES[c].dur};await api('PUT','/codes/'+c,n);CODES[c]=n}
+ else if(a==='un'){const n={dur:CODES[c].dur};await api('PUT','/codes/'+c,n);CODES[c]=n}
  else if(a==='is'){const o={iss:Date.now(),pr:+CFG.prices[CODES[c].dur]||0};await api('PATCH','/codes/'+c,o);Object.assign(CODES[c],o);cp(c)}
  render()}catch(x){alert('تعذّر التنفيذ')}});
 </script></body></html>
