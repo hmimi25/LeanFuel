@@ -447,7 +447,7 @@ $('act').onclick=async()=>{const c=$('code').value.trim(),e=$('lerr'),b=$('act')
  if(c.length!==14){e.textContent='أدخل الكود كاملًا (12 رمزًا).';return}
  b.disabled=true;e.textContent='جارٍ التحقق…';
  try{let r=await getC(c);
-  if(!r||typeof r.dur!=='number'||r.revoked){e.textContent='الكود غير صحيح أو ملغى.';b.disabled=false;return}
+  if(!r||typeof r.dur!=='number'||r.revoked||(!r.iss&&!r.claim)){e.textContent='الكود غير صحيح أو ملغى.';b.disabled=false;return}
   if(!r.claim){await fetch(cu(c)+'/claim.json',{method:'PUT',body:JSON.stringify({t:{'.sv':'timestamp'},dev:DEV})});r=await getC(c)}
   if(!r||!r.claim||r.claim.dev!==DEV){e.textContent='هذا الكود مستعمل من قبل. كل كود يعمل مرة واحدة وعلى حساب واحد فقط.';b.disabled=false;return}
   const exp=r.dur?r.claim.t+r.dur*864e5:0;
